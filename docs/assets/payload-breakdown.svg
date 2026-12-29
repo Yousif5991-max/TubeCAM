@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 198" width="920" height="198" role="img" aria-label="TubeCAM exact binary payload breakdown">
+  <rect width="920" height="198" rx="8" fill="#0f172a"/>
+  <rect x="0" y="0" width="920" height="4" rx="2" fill="#DA291C"/>
+  <text x="28" y="30" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="14">Exact APK / PC Bundle Footprint (tubecam-6d5242c-debug.apk · 3.80 MiB zip · ~9.20 MB raw)</text>
+
+  <g font-family="ui-monospace, monospace" font-size="12.5" fill="#e2e8f0">
+    <text x="28" y="64">occt-import-js.wasm</text>
+    <text x="892" y="64" text-anchor="end" fill="#fdba74">7.60 MB raw → 3.41 MB zip (85.8%)</text>
+    <rect x="28" y="72" width="864" height="14" rx="3" fill="#1e293b"/>
+    <rect x="28" y="72" width="741" height="14" rx="3" fill="#E03110"/>
+
+    <text x="28" y="106">index.html (CAM + Three.js + Fonts)</text>
+    <text x="892" y="106" text-anchor="end" fill="#93c5fd">1.44 MB raw → 0.48 MB zip (12.1%)</text>
+    <rect x="28" y="114" width="864" height="14" rx="3" fill="#1e293b"/>
+    <rect x="28" y="114" width="105" height="14" rx="3" fill="#2B6CB0"/>
+
+    <text x="28" y="148">occt-import-js.js + licenses</text>
+    <text x="892" y="148" text-anchor="end" fill="#cbd5e1">151 KB raw → 53 KB zip (1.3%)</text>
+    <rect x="28" y="156" width="864" height="14" rx="3" fill="#1e293b"/>
+    <rect x="28" y="156" width="12" height="14" rx="3" fill="#F25C19"/>
+
+    <text x="28" y="186" fill="#94a3b8" font-size="11.5">Android DEX + resources: 27 KB (0.7%) · Pure CAM math &amp; safety engine: ~50 KB</text>
+  </g>
+</svg>

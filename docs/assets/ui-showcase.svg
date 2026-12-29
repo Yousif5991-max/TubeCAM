@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" role="img" aria-label="TubeCAM Android UI showcase across Tube, Simulate, and G-code screens">
+  <defs>
+    <linearGradient id="stageBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1929"/>
+      <stop offset="55%" stop-color="#13263d"/>
+      <stop offset="100%" stop-color="#2c1215"/>
+    </linearGradient>
+    <linearGradient id="brandBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b81d13"/>
+      <stop offset="55%" stop-color="#e03110"/>
+      <stop offset="100%" stop-color="#f25c19"/>
+    </linearGradient>
+    <linearGradient id="tubeLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cbd5e1"/>
+      <stop offset="35%" stop-color="#f8fafc"/>
+      <stop offset="70%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="canvasLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f7fa"/>
+      <stop offset="100%" stop-color="#d5dfe9"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1080" height="500" rx="16" fill="url(#stageBg)"/>
+  <rect width="1080" height="5" fill="url(#brandBar)"/>
+
+  <!-- Label header -->
+  <text x="540" y="34" text-anchor="middle" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="1.6">TUBECAM ANDROID UI  ·  SIGMATUBE SW x SOLIDWORKS THEME</text>
+
+  <!-- ================= PHONE 1: TUBE TAB ================= -->
+  <g transform="translate(86,58)" filter="url(#shadow)">
+    <rect width="268" height="414" rx="28" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <clipPath id="p1"><rect x="10" y="10" width="248" height="394" rx="20"/></clipPath>
+    <g clip-path="url(#p1)">
+      <rect x="10" y="10" width="248" height="175" fill="url(#canvasLight)"/>
+      <rect x="10" y="10" width="248" height="3.5" fill="url(#brandBar)"/>
+      <text x="24" y="34" fill="#0f172a" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="700">Handrail brace</text>
+      <text x="24" y="48" fill="#475569" font-family="ui-monospace, monospace" font-size="9">OD 60.3 x 3.2 x 800 mm · mild</text>
+      <!-- Chuck + tube -->
+      <rect x="26" y="88" width="24" height="52" rx="3" fill="#475569"/>
+      <path d="M50,98 L216,98 L196,130 L50,130 Z" fill="url(#tubeLight)" stroke="#64748b" stroke-width="0.9"/>
+      <rect x="94" y="107" width="34" height="12" rx="6" fill="#0f172a" stroke="#f97316" stroke-width="1.2"/>
+      <circle cx="152" cy="113" r="6" fill="#0f172a" stroke="#f97316" stroke-width="1.2"/>
+      <text x="134" y="158" text-anchor="middle" fill="#c82313" font-family="ui-monospace, monospace" font-size="10" font-weight="700">800 mm · 3 kW O2</text>
+      <!-- Bottom sheet -->
+      <rect x="10" y="175" width="248" height="186" rx="14" fill="#f1f4f8"/>
+      <rect x="114" y="183" width="40" height="3.5" rx="2" fill="#94a3b8"/>
+      <!-- Section heading w/ SW red + -->
+      <rect x="22" y="196" width="13" height="13" rx="2" fill="#e03110"/>
+      <text x="28.5" y="206.5" text-anchor="middle" fill="#fff" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="800">+</text>
+      <text x="41" y="206.5" fill="#0f172a" font-family="ui-sans-serif, sans-serif" font-size="10.5" font-weight="700">TUBE PROFILE</text>
+      <!-- Shape tiles -->
+      <rect x="22" y="218" width="70" height="44" rx="7" fill="#fee7e2" stroke="#e03110" stroke-width="1.5"/>
+      <text x="57" y="244" text-anchor="middle" fill="#c82313" font-family="ui-sans-serif, sans-serif" font-size="10" font-weight="700">Round</text>
+      <rect x="99" y="218" width="70" height="44" rx="7" fill="#fff" stroke="#cbd5e1"/>
+      <text x="134" y="244" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="10">Square</text>
+      <rect x="176" y="218" width="70" height="44" rx="7" fill="#fff" stroke="#cbd5e1"/>
+      <text x="211" y="244" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="10">Rect</text>
+      <!-- Chips -->
+      <rect x="22" y="272" width="44" height="22" rx="11" fill="#fff" stroke="#cbd5e1"/>
+      <text x="44" y="286" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="8.5">48.3</text>
+      <rect x="71" y="272" width="48" height="22" rx="11" fill="#e03110"/>
+      <text x="95" y="286" text-anchor="middle" fill="#fff" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">60.3</text>
+      <rect x="124" y="272" width="44" height="22" rx="11" fill="#fff" stroke="#cbd5e1"/>
+      <text x="146" y="286" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="8.5">76.1</text>
+      <rect x="173" y="272" width="48" height="22" rx="11" fill="#fff" stroke="#cbd5e1"/>
+      <text x="197" y="286" text-anchor="middle" fill="#475569" font-family="ui-monospace, monospace" font-size="8.5">88.9</text>
+      <!-- Analytical physics strip -->
+      <rect x="22" y="305" width="224" height="44" rx="7" fill="#fff" stroke="#cbd5e1"/>
+      <line x1="97" y1="305" x2="97" y2="349" stroke="#cbd5e1"/>
+      <line x1="171" y1="305" x2="171" y2="349" stroke="#cbd5e1"/>
+      <text x="32" y="320" fill="#64748b" font-family="ui-sans-serif, sans-serif" font-size="8">Heat input</text>
+      <text x="32" y="338" fill="#0f172a" font-family="ui-monospace, monospace" font-size="11" font-weight="700">50.6 J/mm</text>
+      <text x="107" y="320" fill="#64748b" font-family="ui-sans-serif, sans-serif" font-size="8">Dross risk</text>
+      <text x="107" y="338" fill="#15803d" font-family="ui-monospace, monospace" font-size="11" font-weight="700">LOW</text>
+      <text x="181" y="320" fill="#64748b" font-family="ui-sans-serif, sans-serif" font-size="8">Pierce</text>
+      <text x="181" y="338" fill="#15803d" font-family="ui-monospace, monospace" font-size="11" font-weight="700">LOW</text>
+      <!-- Bottom tabs -->
+      <rect x="10" y="361" width="248" height="43" fill="#e2e8f0"/>
+      <rect x="10" y="361" width="50" height="43" fill="#f1f4f8"/>
+      <rect x="20" y="401" width="30" height="3" rx="1.5" fill="url(#brandBar)"/>
+      <text x="35" y="388" text-anchor="middle" fill="#c82313" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-weight="700">Tube</text>
+      <text x="84" y="388" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Cuts</text>
+      <text x="134" y="388" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Ask</text>
+      <text x="184" y="388" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Sim</text>
+      <text x="233" y="388" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Code</text>
+    </g>
+  </g>
+
+  <!-- ================= PHONE 2: SIMULATE 5-AXIS DRO (CENTER HERO) ================= -->
+  <g transform="translate(406,44)" filter="url(#shadow)">
+    <rect width="268" height="430" rx="28" fill="#0f172a" stroke="#e03110" stroke-width="2.2"/>
+    <clipPath id="p2"><rect x="10" y="10" width="248" height="410" rx="20"/></clipPath>
+    <g clip-path="url(#p2)">
+      <rect x="10" y="10" width="248" height="200" fill="url(#canvasLight)"/>
+      <rect x="10" y="10" width="248" height="3.5" fill="url(#brandBar)"/>
+      <text x="24" y="34" fill="#0f172a" font-family="ui-sans-serif, sans-serif" font-size="12" font-weight="700">5-Axis Bevel Sim</text>
+      <text x="24" y="48" fill="#475569" font-family="ui-monospace, monospace" font-size="9">Starfire SF-2200S · B ±45°</text>
+      <!-- Rotating chuck + bevel head + sparks -->
+      <rect x="26" y="104" width="26" height="58" rx="3" fill="#334155"/>
+      <rect x="52" y="112" width="10" height="12" fill="#64748b"/>
+      <rect x="52" y="142" width="10" height="12" fill="#64748b"/>
+      <path d="M62,116 L220,116 L196,150 L62,150 Z" fill="url(#tubeLight)" stroke="#64748b" stroke-width="0.9"/>
+      <line x1="220" y1="116" x2="196" y2="150" stroke="#e03110" stroke-width="2.4"/>
+      <g transform="translate(178,64) rotate(22)">
+        <rect x="-15" y="0" width="30" height="24" rx="3" fill="#334155"/>
+        <polygon points="-7,24 7,24 2.5,38 -2.5,38" fill="#d97706"/>
+        <line x1="0" y1="38" x2="0" y2="56" stroke="#f97316" stroke-width="2.6"/>
+      </g>
+      <circle cx="159" cy="117" r="6" fill="#fef08a"/>
+      <line x1="159" y1="117" x2="194" y2="136" stroke="#f97316" stroke-width="1.6"/>
+      <line x1="159" y1="117" x2="210" y2="122" stroke="#fbbf24" stroke-width="1.3"/>
+      <line x1="159" y1="117" x2="188" y2="154" stroke="#fb923c" stroke-width="1.2"/>
+      <!-- Sheet -->
+      <rect x="10" y="198" width="248" height="179" rx="14" fill="#f1f4f8"/>
+      <!-- Midnight-navy 5-axis DRO -->
+      <rect x="20" y="212" width="228" height="54" rx="9" fill="#0b1929" stroke="#142a42"/>
+      <g font-family="ui-monospace, monospace">
+        <text x="29" y="228" fill="#8aa4bf" font-size="8">X</text>
+        <text x="29" y="251" fill="#eaf2fb" font-size="11.5" font-weight="700">269.0</text>
+        <line x1="69" y1="218" x2="69" y2="260" stroke="#142a42"/>
+        <text x="76" y="228" fill="#8aa4bf" font-size="8">Y</text>
+        <text x="76" y="251" fill="#eaf2fb" font-size="11.5" font-weight="700">0.0</text>
+        <line x1="108" y1="218" x2="108" y2="260" stroke="#142a42"/>
+        <text x="115" y="228" fill="#8aa4bf" font-size="8">Z</text>
+        <text x="115" y="251" fill="#eaf2fb" font-size="11.5" font-weight="700">2.50</text>
+        <line x1="152" y1="218" x2="152" y2="260" stroke="#142a42"/>
+        <text x="159" y="228" fill="#8aa4bf" font-size="8">A</text>
+        <text x="159" y="251" fill="#eaf2fb" font-size="11.5" font-weight="700">0.0</text>
+        <line x1="194" y1="218" x2="194" y2="260" stroke="#142a42"/>
+        <text x="201" y="228" fill="#fdba74" font-size="8" font-weight="700">B</text>
+        <text x="201" y="251" fill="#fdba74" font-size="11.5" font-weight="700">-32.4</text>
+      </g>
+      <!-- Status pills -->
+      <rect x="20" y="274" width="110" height="20" rx="5" fill="#dcfce7"/>
+      <text x="75" y="287" text-anchor="middle" fill="#166534" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-weight="700">Synced · L142/379</text>
+      <rect x="136" y="274" width="112" height="20" rx="5" fill="#e2e8f0"/>
+      <text x="192" y="287" text-anchor="middle" fill="#0f172a" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-weight="700">B margin 12.6°</text>
+      <!-- Live line -->
+      <rect x="20" y="300" width="228" height="22" rx="5" fill="#0b1929"/>
+      <text x="28" y="314" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="8.5">G1 X269.000 B-32.400 F3160.0</text>
+      <!-- Play transport -->
+      <rect x="20" y="330" width="32" height="32" rx="7" fill="#fff" stroke="#cbd5e1"/>
+      <text x="36" y="350" text-anchor="middle" fill="#0f172a" font-size="11">|&lt;</text>
+      <rect x="58" y="330" width="118" height="32" rx="7" fill="#e03110"/>
+      <text x="117" y="350" text-anchor="middle" fill="#fff" font-family="ui-sans-serif, sans-serif" font-size="11" font-weight="700">Pause Sim</text>
+      <rect x="182" y="330" width="66" height="32" rx="7" fill="#fff" stroke="#cbd5e1"/>
+      <text x="215" y="350" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, monospace" font-size="10" font-weight="700">5x</text>
+      <!-- Bottom tabs -->
+      <rect x="10" y="377" width="248" height="43" fill="#e2e8f0"/>
+      <rect x="160" y="377" width="49" height="43" fill="#f1f4f8"/>
+      <rect x="170" y="417" width="29" height="3" rx="1.5" fill="url(#brandBar)"/>
+      <text x="35" y="404" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Tube</text>
+      <text x="84" y="404" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Cuts</text>
+      <text x="134" y="404" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Ask</text>
+      <text x="184" y="404" text-anchor="middle" fill="#c82313" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-weight="700">Sim</text>
+      <text x="233" y="404" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Code</text>
+    </g>
+  </g>
+
+  <!-- ================= PHONE 3: G-CODE CONSOLE ================= -->
+  <g transform="translate(726,58)" filter="url(#shadow)">
+    <rect width="268" height="414" rx="28" fill="#0f172a" stroke="#475569" stroke-width="2"/>
+    <clipPath id="p3"><rect x="10" y="10" width="248" height="394" rx="20"/></clipPath>
+    <g clip-path="url(#p3)">
+      <rect x="10" y="10" width="248" height="394" fill="#f1f4f8"/>
+      <rect x="10" y="10" width="248" height="3.5" fill="url(#brandBar)"/>
+      <!-- Header metrics -->
+      <text x="22" y="34" fill="#0f172a" font-family="ui-sans-serif, sans-serif" font-size="11.5" font-weight="700">Verified Starfire .cnc</text>
+      <rect x="22" y="44" width="224" height="42" rx="7" fill="#fff" stroke="#cbd5e1"/>
+      <g font-family="ui-monospace, monospace">
+        <text x="30" y="59" fill="#64748b" font-family="ui-sans-serif, sans-serif" font-size="8">Run</text>
+        <text x="30" y="76" fill="#0f172a" font-size="11" font-weight="700">0:22</text>
+        <text x="84" y="59" fill="#64748b" font-family="ui-sans-serif, sans-serif" font-size="8">Cut</text>
+        <text x="84" y="76" fill="#0f172a" font-size="11" font-weight="700">685 mm</text>
+        <text x="150" y="59" fill="#64748b" font-family="ui-sans-serif, sans-serif" font-size="8">Pierces</text>
+        <text x="150" y="76" fill="#0f172a" font-size="11" font-weight="700">5</text>
+        <text x="200" y="59" fill="#64748b" font-family="ui-sans-serif, sans-serif" font-size="8">Lines</text>
+        <text x="200" y="76" fill="#0f172a" font-size="11" font-weight="700">379</text>
+      </g>
+      <!-- Safety pass banner -->
+      <rect x="22" y="94" width="224" height="24" rx="6" fill="#dcfce7"/>
+      <text x="134" y="109" text-anchor="middle" fill="#166534" font-family="ui-sans-serif, sans-serif" font-size="9" font-weight="700">0 Safety Violations · CRC E8461ABB</text>
+      <!-- Midnight-navy G-code console -->
+      <rect x="22" y="126" width="224" height="178" rx="9" fill="#0b1929" stroke="#142a42"/>
+      <g font-family="ui-monospace, monospace" font-size="9">
+        <text x="30" y="146" fill="#7fa0be">01 (Starfire SF-2200S · 3 kW)</text>
+        <text x="30" y="162" fill="#7fa0be">02 (O2 0.6 bar · Focus +4 mm)</text>
+        <text x="30" y="178"><tspan fill="#5b7591">03 </tspan><tspan fill="#7dd3fc">G21 G90 G17 G40 G94</tspan></text>
+        <text x="30" y="194"><tspan fill="#5b7591">04 </tspan><tspan fill="#7dd3fc">G54</tspan></text>
+        <text x="30" y="210"><tspan fill="#5b7591">05 </tspan><tspan fill="#fdba74">M08</tspan></text>
+        <text x="30" y="226"><tspan fill="#5b7591">06 </tspan><tspan fill="#7dd3fc">G0</tspan><tspan fill="#eaf2fb"> Z20.000</tspan></text>
+        <text x="30" y="242"><tspan fill="#5b7591">07 </tspan><tspan fill="#7dd3fc">G0</tspan><tspan fill="#eaf2fb"> Y0.000 B0.000</tspan></text>
+        <rect x="22" y="247" width="224" height="16" fill="#1c3a59"/>
+        <text x="30" y="258"><tspan fill="#5b7591">08 </tspan><tspan fill="#fdba74">M07</tspan><tspan fill="#eaf2fb">  </tspan><tspan fill="#7dd3fc">G04</tspan><tspan fill="#fde047"> P0.40</tspan></text>
+        <text x="30" y="274"><tspan fill="#5b7591">09 </tspan><tspan fill="#7dd3fc">G1</tspan><tspan fill="#eaf2fb"> X785.0 B45.0 </tspan><tspan fill="#fde047">F3560</tspan></text>
+        <text x="30" y="290"><tspan fill="#5b7591">10 </tspan><tspan fill="#fdba74">M08</tspan><tspan fill="#eaf2fb">  </tspan><tspan fill="#fdba74">M30</tspan></text>
+      </g>
+      <!-- Export buttons -->
+      <rect x="22" y="314" width="68" height="36" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <text x="56" y="336" text-anchor="middle" fill="#0f172a" font-family="ui-sans-serif, sans-serif" font-size="10" font-weight="700">Copy</text>
+      <rect x="96" y="314" width="70" height="36" rx="8" fill="#fff" stroke="#cbd5e1"/>
+      <text x="131" y="336" text-anchor="middle" fill="#0f172a" font-family="ui-sans-serif, sans-serif" font-size="9.5" font-weight="700">Setup .txt</text>
+      <rect x="172" y="314" width="74" height="36" rx="8" fill="#e03110"/>
+      <text x="209" y="336" text-anchor="middle" fill="#fff" font-family="ui-sans-serif, sans-serif" font-size="10" font-weight="700">Save .cnc</text>
+      <!-- Bottom tabs -->
+      <rect x="10" y="361" width="248" height="43" fill="#e2e8f0"/>
+      <rect x="208" y="361" width="50" height="43" fill="#f1f4f8"/>
+      <rect x="218" y="401" width="30" height="3" rx="1.5" fill="url(#brandBar)"/>
+      <text x="35" y="388" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Tube</text>
+      <text x="84" y="388" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Cuts</text>
+      <text x="134" y="388" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Ask</text>
+      <text x="184" y="388" text-anchor="middle" fill="#475569" font-family="ui-sans-serif, sans-serif" font-size="8.5">Sim</text>
+      <text x="233" y="388" text-anchor="middle" fill="#c82313" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-weight="700">Code</text>
+    </g>
+  </g>
+</svg>

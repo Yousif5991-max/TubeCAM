@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#F1F4F8</color>
+    <color name="dye">#E03110</color>
+    <color name="cnc_navy">#0B1929</color>
+    <color name="panel_white">#FFFFFF</color>
+    <style name="Theme.TubeCAM" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:colorPrimary">@color/dye</item>
+        <item name="android:colorAccent">@color/dye</item>
+        <item name="android:statusBarColor">@color/cnc_navy</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/panel_white</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

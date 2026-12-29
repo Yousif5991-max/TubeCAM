@@ -1,0 +1,32 @@
+============================================================
+TUBECAM SHOP-FLOOR SETUP SHEET  [CRC32-FNV: 3BBAC1A1]
+============================================================
+Part:         Stainless 304 Frame 40x40
+Tube:         square 40 x 1.5 mm, length 600 mm
+Material:     stainless  (est. 1.08 kg)
+Controller:   Starfire SF-2100C  (G94, M30)
+Laser:        2 kW Fiber Laser | Power 100%
+Assist gas:   N2 @ 11 bar  (est. 34.2 L)
+Focus/Kerf:   Focus 0.25 mm | Kerf 0.15 mm
+Feed/Pierce:  16819 mm/min | Pierce delay 0.15 s
+5-Axis mode:  Vertical B0.000
+Chuck:        Left side | Keep-out 120 mm
+Work zero:    G54 -> X0 left tip, Y0 center, A0 top, B0 vertical
+Est. run:     0:11 | 5 pierces | 296.9 mm cut
+Est. quote:   1106 EGP (indicative incl. setup/margin/VAT)
+------------------------------------------------------------
+CUT ORDER:
+  #1  right end (straight)
+  #2  hole @ X425 mm
+  #3  hole @ X370 mm
+  #4  hole @ X315 mm
+  #5  hole @ X260 mm
+------------------------------------------------------------
+PRE-CUT SAFETY CHECKLIST (SIGN OFF BEFORE FIRING LASER):
+  [ ] Verify tube material, wall thickness, and straightness / تأكد من الخامة والسمك واستقامة الماسورة
+  [ ] Verify G54 X0 / Y0 / A0 / B0 and chuck clamp pressure / تأكد من صفر G54 وضغط الظرف
+  [ ] Verify nozzle diameter, centering, ceramic ring & lens / تأكد من الفونية والسيراميك والعدسة
+  [ ] Verify assist gas type, bottle pressure, and flow / تأكد من نوع الغاز والضغط
+  [ ] Run SINGLE-BLOCK DRY RUN with laser OFF first / تشغيل تجريبي بلوك ببلوك بدون ليزر أولا
+  [ ] Confirm program checksum matches .cnc file header / تأكد من تطابق رقم التحقق مع ملف CNC
+============================================================

@@ -1,0 +1,115 @@
+name: CI & Release Bundles
+
+# Runs the 105-test Node suite, builds the offline PC bundle (with OpenCascade WASM),
+# compiles + lints the Android APK, and attaches downloadable artifacts on every push/PR.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-pc-bundle:
+    name: Test (105) & Offline PC Bundle (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies (no lifecycle scripts)
+        run: npm ci --include=optional --ignore-scripts
+
+      - name: Run full 105-test verification suite
+        run: npm test
+
+      - name: Verify standalone & OpenCascade WASM builds
+        run: |
+          node build.mjs
+          node build.mjs --with-occt
+
+      - name: Verify CLI STEP importer smoke check
+        shell: bash
+        run: |
+          test -f dist/index.html
+          test -f dist/occt/occt-import-js.wasm
+
+      - name: Package Offline PC Bundle & Sample Pack
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          cp scripts/launchers/START-WINDOWS.bat dist/START-WINDOWS.bat
+          cp scripts/launchers/START-LINUX-MAC.sh dist/START-LINUX-MAC.sh
+          chmod +x dist/START-LINUX-MAC.sh
+          mkdir -p release-bundles
+          (cd dist && zip -r ../release-bundles/tubecam-pc-offline.zip index.html occt START-WINDOWS.bat START-LINUX-MAC.sh)
+          zip -r release-bundles/tubecam-samples.zip samples docs/STARFIRE_SHOP_FLOOR_CHECKLIST.md
+
+      - name: Upload Offline PC & Sample Artifacts
+        if: matrix.os == 'ubuntu-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: tubecam-pc-and-samples
+          path: release-bundles/*.zip
+          if-no-files-found: error
+          retention-days: 30
+
+  android-apk:
+    name: Build & Lint Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies (no lifecycle scripts)
+        run: npm ci --include=optional --ignore-scripts
+
+      - name: Build & Lint Android APK (JDK 17 + Android SDK 35)
+        working-directory: android
+        run: |
+          export JAVA_HOME="$JAVA_HOME_17_X64"
+          chmod +x gradlew
+          ./gradlew assembleDebug lint --console=plain
+          cp app/build/outputs/apk/debug/app-debug.apk "tubecam-v0.2.0-${GITHUB_SHA::7}-debug.apk"
+
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tubecam-apk
+          path: android/tubecam-*-debug.apk
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,83 @@
+{
+  "schema": "tubecam.fscut.job/v1",
+  "controller": "fscut",
+  "note": "Open interchange manifest for FSCUT / CypCut / TubesT workflows. Binary .zx/.lxds formats are proprietary; import accompanying .nc or STEP/DXF and verify M-codes with laser OFF.",
+  "checksumCrc32Fnv": "5E2C2A99",
+  "part": {
+    "name": "Egypt Gate Post 50x25",
+    "profile": "rectangular 50 x 25 x 2",
+    "shape": "rect",
+    "wallMm": 2,
+    "lengthMm": 1200,
+    "material": "mild",
+    "leftEnd": {
+      "type": "none",
+      "angle": 45,
+      "turn": 0,
+      "mate": 60.3,
+      "offset": 0,
+      "fit": "outside"
+    },
+    "rightEnd": {
+      "type": "straight",
+      "angle": 45,
+      "turn": 0,
+      "mate": 60.3,
+      "offset": 0,
+      "fit": "outside"
+    }
+  },
+  "process": {
+    "laserPowerKw": 3,
+    "powerPct": 40,
+    "assistGas": "O2",
+    "gasPressureBar": 2.5,
+    "focusMm": 2.5,
+    "kerfMm": 0.14,
+    "feedMmMin": 6000,
+    "pierceDelaySec": 0.2
+  },
+  "machine": {
+    "rotaryAxis": "A",
+    "bevelMode": "vertical",
+    "bevelLimitDeg": 45,
+    "chuckSide": "left",
+    "chuckKeepOutMm": 150,
+    "travelXMm": 6000
+  },
+  "summary": {
+    "durationSec": 20.2,
+    "cutLengthMm": 377.4,
+    "pierces": 4
+  },
+  "layers": [
+    {
+      "order": 1,
+      "source": "right",
+      "kind": "end",
+      "type": "straight",
+      "xMm": 1200
+    },
+    {
+      "order": 2,
+      "source": "cmy8nyycc9",
+      "kind": "opening",
+      "type": "rect",
+      "xMm": 760
+    },
+    {
+      "order": 3,
+      "source": "cmy8nyycc8",
+      "kind": "opening",
+      "type": "hole",
+      "xMm": 460
+    },
+    {
+      "order": 4,
+      "source": "cmy8nyycc8",
+      "kind": "opening",
+      "type": "hole",
+      "xMm": 380
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Subtle ember glow halo behind the laser pierce zone -->
+    <path
+        android:fillColor="#33E03110"
+        android:pathData="M60,54m-17,0a17,17 0,1 0,34 0a17,17 0,1 0,-34 0" />
+
+    <!-- Isometric 3D Structural Steel Tube: Back/Interior Dark Bore -->
+    <path
+        android:fillColor="#07111D"
+        android:pathData="M50,48L66,40L72,58L56,68Z" />
+
+    <!-- Tube Top Brushed Steel Face (left extrusion into 45-deg miter cut) -->
+    <path
+        android:fillColor="#DCE5F0"
+        android:pathData="M24,60L42,50L66,40L50,48Z" />
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M24,60L50,48L54,53L28,66Z" />
+
+    <!-- Tube Front-Left Metallic Slate Wall -->
+    <path
+        android:fillColor="#7C8EA6"
+        android:pathData="M24,60L50,48L56,68L24,80Z" />
+    <!-- Tube Lower Shadow Edge -->
+    <path
+        android:fillColor="#475569"
+        android:pathData="M24,75L54,63L56,68L24,80Z" />
+
+    <!-- Tube End-Cap Isometric Hollow Profile (Left End, X=24..34) -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M23,60L33,55L33,75L23,80Z" />
+    <path
+        android:fillColor="#091523"
+        android:pathData="M25.5,62.5L30.5,60L30.5,72.5L25.5,75Z" />
+
+    <!-- Glowing Vermilion-Orange 45-Degree Laser-Cut Miter Bevel Rim -->
+    <path
+        android:fillColor="#E03110"
+        android:pathData="M50,48L66,40L73,59L56,68L50,48ZM54.2,50.5L58.3,63.2L68.5,57.5L63.5,44.4Z" />
+    <!-- Hot Inner Kerf Highlight -->
+    <path
+        android:strokeColor="#FF7A3D"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M50,48L66,40L73,59L56,68Z" />
+
+    <!-- 5-Axis Fiber-Laser Cutting Head Collar (Top Center-Right, Safe Zone Y>=22) -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M55,22h12v6h-12z" />
+    <!-- Vermilion Status Ring on Laser Head -->
+    <path
+        android:fillColor="#E03110"
+        android:pathData="M54,28h14v3.2h-14z" />
+    <!-- Machined Tapered Copper/Gold Conical Laser Nozzle -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M55.5,31.2L66.5,31.2L63,40.5L59,40.5Z" />
+    <path
+        android:fillColor="#FDE047"
+        android:pathData="M57.2,31.2L61,31.2L60.2,40.5L59,40.5Z" />
+
+    <!-- High-Energy Fiber-Laser Beam (Nozzle Tip -> Bevel Pierce Point) -->
+    <path
+        android:strokeColor="#FF6B2B"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:pathData="M61,41L61,49.5" />
+    <path
+        android:strokeColor="#FEF9C3"
+        android:strokeWidth="1.7"
+        android:strokeLineCap="round"
+        android:pathData="M61,40.8L61,50" />
+
+    <!-- Incandescent Pierce Flash Core -->
+    <path
+        android:fillColor="#FF6B2B"
+        android:pathData="M61,50m-4.2,0a4.2,4.2 0,1 0,8.4 0a4.2,4.2 0,1 0,-8.4 0" />
+    <path
+        android:fillColor="#FEF9C3"
+        android:pathData="M61,50m-2.1,0a2.1,2.1 0,1 0,4.2 0a2.1,2.1 0,1 0,-4.2 0" />
+
+    <!-- Molten Laser Sparks Spraying Right (SigmaTUBE Signature) -->
+    <path
+        android:strokeColor="#FDE047"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:pathData="M65,48.5L82,43M66,52L84,53.5M64.5,55.5L80,66M62,57L70,73" />
+    <path
+        android:strokeColor="#FF6B2B"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M67,46L77,38M67,54.5L83,60" />
+
+    <!-- SolidWorks / SigmaTUBE Industrial Red '+' Corner Badge (Top-Left Safe Zone) -->
+    <path
+        android:fillColor="#E03110"
+        android:pathData="M25,25h12v12h-12z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:pathData="M31,28v6M28,31h6" />
+</vector>

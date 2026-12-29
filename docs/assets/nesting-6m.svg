@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 116" width="920" height="116" role="img" aria-label="6 meter Egyptian stock bar nesting layout">
+  <rect width="920" height="116" rx="8" fill="#0f172a"/>
+  <rect x="0" y="0" width="920" height="4" rx="2" fill="#E03110"/>
+  <text x="28" y="28" fill="#f8fafc" font-family="ui-sans-serif, system-ui, sans-serif" font-weight="700" font-size="14">6 m Stock Bar Nesting Layout (Egypt Standard Bar · First-Fit Decreasing)</text>
+  <text x="892" y="28" text-anchor="end" fill="#fdba74" font-family="ui-monospace, monospace" font-size="12">Yield: 93.3% (5600 / 6000 mm)</text>
+  <rect x="28" y="44" width="864" height="38" rx="3" fill="#1e293b" stroke="#64748b" stroke-dasharray="4 3"/>
+  <rect x="28" y="44" width="22" height="38" fill="#DA291C"/>
+  <rect x="50" y="44" width="172" height="38" fill="#2B6CB0" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="223" y="44" width="172" height="38" fill="#2B6CB0" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="396" y="44" width="172" height="38" fill="#2B6CB0" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="569" y="44" width="172" height="38" fill="#2B6CB0" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="742" y="44" width="115" height="38" fill="#F25C19" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="858" y="44" width="34" height="38" fill="#475569"/>
+  <text x="136" y="67" text-anchor="middle" fill="#fff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">1200 mm</text>
+  <text x="309" y="67" text-anchor="middle" fill="#fff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">1200 mm</text>
+  <text x="482" y="67" text-anchor="middle" fill="#fff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">1200 mm</text>
+  <text x="655" y="67" text-anchor="middle" fill="#fff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">1200 mm</text>
+  <text x="799" y="67" text-anchor="middle" fill="#fff" font-family="ui-monospace, monospace" font-size="12" font-weight="700">800 mm</text>
+  <text x="28" y="100" fill="#fca5a5" font-family="ui-monospace, monospace" font-size="11.5">Chuck 150 mm</text>
+  <text x="460" y="100" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">5 mm kerf gap (0.5 mm common-line straight ends)</text>
+  <text x="892" y="100" text-anchor="end" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11.5">Remnant 230 mm</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512" role="img" aria-label="TubeCAM 5-Axis Fiber-Laser App Icon">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="2" y="2" width="104" height="104" rx="24" ry="24" />
+    </clipPath>
+    <radialGradient id="emberGlow" cx="60" cy="52" r="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B2B" stop-opacity="0.48" />
+      <stop offset="55%" stop-color="#E03110" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#0B1929" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="steelTop" x1="24" y1="40" x2="66" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <linearGradient id="steelSide" x1="24" y1="54" x2="56" y2="80" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8" />
+      <stop offset="100%" stop-color="#475569" />
+    </linearGradient>
+    <linearGradient id="nozzleCopper" x1="55" y1="31" x2="67" y2="41" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047" />
+      <stop offset="45%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <!-- Deep CNC midnight navy background + CAD facets -->
+    <rect x="0" y="0" width="108" height="108" fill="#0B1929" />
+    <polygon points="0,0 76,0 34,108 0,108" fill="#11243B" />
+    <polygon points="108,34 108,108 36,108" fill="#1C1524" />
+
+    <!-- Subtle CAD blueprint grid -->
+    <path d="M0,27H108 M0,54H108 M0,81H108 M27,0V108 M54,0V108 M81,0V108" stroke="#1B3554" stroke-width="0.75" opacity="0.85" />
+
+    <!-- Top SigmaTUBE vermilion accent stripe -->
+    <rect x="0" y="0" width="108" height="4.5" fill="#E03110" />
+
+    <!-- Laser pierce ambient glow -->
+    <circle cx="61" cy="51" r="23" fill="url(#emberGlow)" />
+
+    <!-- Isometric 3D Structural Steel Tube -->
+    <polygon points="50,48 66,40 72,58 56,68" fill="#07111D" />
+    <polygon points="23,60 42,50 66,40 50,48" fill="url(#steelTop)" />
+    <polygon points="23,60 50,48 56,68 23,80" fill="url(#steelSide)" />
+    <polygon points="23,75 54,63 56,68 23,80" fill="#334155" />
+
+    <!-- Hollow Left Structural Tube End-Cap -->
+    <polygon points="22,60 33,55 33,75 22,80" fill="#94A3B8" />
+    <polygon points="24.8,62.5 30.4,60 30.4,72.5 24.8,75" fill="#091523" />
+
+    <!-- Glowing 45-Degree Laser-Cut Miter Bevel Face -->
+    <path d="M50,48 L66,40 L73,59 L56,68 Z M54.2,50.5 L58.3,63.2 L68.5,57.5 L63.5,44.4 Z" fill="#E03110" fill-rule="evenodd" />
+    <polygon points="50,48 66,40 73,59 56,68" fill="none" stroke="#FF7A3D" stroke-width="1.5" stroke-linejoin="round" />
+
+    <!-- 5-Axis Laser Head & Copper Nozzle -->
+    <rect x="55" y="19" width="12" height="8" rx="1.2" fill="#DCE5F0" />
+    <rect x="53.8" y="27" width="14.4" height="3.4" rx="0.9" fill="#E03110" />
+    <polygon points="55.4,30.4 66.6,30.4 63,40.6 59,40.6" fill="url(#nozzleCopper)" />
+
+    <!-- Fiber-Laser Beam & Pierce Core -->
+    <line x1="61" y1="40.8" x2="61" y2="50" stroke="#FF6B2B" stroke-width="3.8" stroke-linecap="round" />
+    <line x1="61" y1="40.8" x2="61" y2="50" stroke="#FEF9C3" stroke-width="1.8" stroke-linecap="round" />
+    <circle cx="61" cy="50" r="4.4" fill="#FF6B2B" />
+    <circle cx="61" cy="50" r="2.2" fill="#FEF9C3" />
+
+    <!-- Dynamic Molten Sparks -->
+    <g stroke-linecap="round">
+      <line x1="65" y1="48.5" x2="85" y2="42" stroke="#FDE047" stroke-width="2.1" />
+      <line x1="66" y1="52" x2="88" y2="53.8" stroke="#FDE047" stroke-width="2.1" />
+      <line x1="64.5" y1="55.5" x2="83" y2="67" stroke="#FDE047" stroke-width="2.0" />
+      <line x1="62" y1="57" x2="71" y2="76" stroke="#FDE047" stroke-width="1.9" />
+      <line x1="67" y1="46" x2="79" y2="36.5" stroke="#FF6B2B" stroke-width="1.6" />
+      <line x1="67" y1="54.5" x2="85" y2="60.5" stroke="#FF6B2B" stroke-width="1.6" />
+    </g>
+
+    <!-- SolidWorks / SigmaTUBE Red '+' Precision Badge -->
+    <rect x="20" y="20" width="14" height="14" rx="3" fill="#E03110" />
+    <path d="M27,23.5V30.5 M23.5,27H30.5" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" />
+  </g>
+
+  <!-- Subtle outer metallic squircle bezel -->
+  <rect x="2.75" y="2.75" width="102.5" height="102.5" rx="23.25" ry="23.25" fill="none" stroke="#28476E" stroke-width="1.5" />
+</svg>

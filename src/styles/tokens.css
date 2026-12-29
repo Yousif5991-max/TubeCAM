@@ -1,0 +1,72 @@
+@font-face { font-family: "B612"; font-weight: 400; font-display: block; src: url("@fontsource/b612/files/b612-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "B612"; font-weight: 700; font-display: block; src: url("@fontsource/b612/files/b612-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-display: block; src: url("@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+
+/*
+ * SigmaTUBE SW x SolidWorks Industrial Palette:
+ * Slate-steel engineering surfaces, crisp vermilion-red brand accents,
+ * molten-orange laser path indicators, and a midnight-navy CNC console window.
+ */
+.app {
+  --font: "B612", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --plate: #f1f4f8;
+  --well: #e2e8f0;
+  --face: #ffffff;
+  --line: #cbd5e1;
+  --edge: #64748b;
+  --ink: #0f172a;
+  --ink-2: #475569;
+  --dye: #c82313;
+  --dye-fill: #e03110;
+  --on-dye: #ffffff;
+  --dye-wash: #fee7e2;
+  --arc: #c2410c;
+  --arc-fill: #f97316;
+  --warn: #854d0e;
+  --warn-wash: #fef3c7;
+  --stop: #991b1b;
+  --stop-wash: #fee2e2;
+  --window: #0b1929;
+  --window-2: #142a42;
+  --window-ink: #eaf2fb;
+  --window-dim: #8aa4bf;
+  --stage-top: #f4f7fa;
+  --stage-low: #d5dfe9;
+  --accent-grad: linear-gradient(90deg, #b81d13 0%, #e03110 52%, #f25c19 100%);
+  --lift: 0 1px 2px rgb(15 23 42 / 0.12), 0 8px 22px rgb(15 23 42 / 0.10);
+
+  --r-control: 8px;
+  --r-sheet: 16px;
+  color-scheme: light;
+}
+
+.app[data-theme="dark"] {
+  --plate: #0f172a;
+  --well: #090e1a;
+  --face: #1e293b;
+  --line: #334155;
+  --edge: #64748b;
+  --ink: #f1f5f9;
+  --ink-2: #94a3b8;
+  --dye: #ff7a59;
+  --dye-fill: #e03110;
+  --on-dye: #ffffff;
+  --dye-wash: #3b1914;
+  --arc: #fdba74;
+  --arc-fill: #f97316;
+  --warn: #fcd34d;
+  --warn-wash: #3a2e10;
+  --stop: #fca5a5;
+  --stop-wash: #3d1619;
+  --window: #050b14;
+  --window-2: #0f1e31;
+  --window-ink: #eaf2fb;
+  --window-dim: #7f9ab5;
+  --stage-top: #1c2939;
+  --stage-low: #0b1420;
+  --accent-grad: linear-gradient(90deg, #b81d13 0%, #e03110 52%, #f25c19 100%);
+  --lift: 0 1px 2px rgb(0 0 0 / 0.45), 0 8px 24px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}

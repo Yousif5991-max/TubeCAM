@@ -1,0 +1,103 @@
+.icon { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--r-control); background: none; color: var(--ink); cursor: pointer; transition: background-color 120ms, transform 120ms; }
+.icon svg { width: 22px; height: 22px; }
+.icon:active:not(:disabled) { transform: scale(0.94); }
+.icon:disabled { opacity: 0.32; cursor: default; }
+.icon.raised { background: var(--face); border: 1px solid var(--line); box-shadow: var(--lift); }
+svg.i { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border: 1px solid var(--edge); border-radius: var(--r-control); background: var(--face); color: var(--ink); font-weight: 700; cursor: pointer; transition: background-color 120ms, transform 120ms; }
+.button:active:not(:disabled) { transform: scale(0.98); }
+.button.primary { border-color: transparent; background: var(--dye-fill); color: var(--on-dye); }
+.button.quiet { border-color: transparent; background: none; color: var(--dye); }
+.button.danger { color: var(--stop); }
+.button:disabled { opacity: 0.45; cursor: default; }
+.button svg { width: 20px; height: 20px; }
+.link { padding: 0; border: 0; background: none; color: var(--dye); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.actions { display: flex; gap: 8px; }
+.actions > .button { flex: 1; }
+
+/* One row per number: name on the left, thumb-sized stepper on the right. */
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 60px; padding: 7px 0; border-top: 1px solid var(--line); }
+.rows > .row:first-child { border-top: 0; }
+.row > label, .row > .name { text-wrap: pretty; }
+.row small { display: block; color: var(--ink-2); font-size: 12px; line-height: 1.35; }
+.row .problem { grid-column: 1 / -1; color: var(--stop); font-size: 12px; }
+
+.stepper { display: grid; grid-template-columns: 44px 98px 44px; height: 46px; border: 1px solid var(--edge); border-radius: var(--r-control); background: var(--face); overflow: hidden; }
+.stepper.long { grid-template-columns: 44px 122px 44px; }
+/* The ring goes round the whole stepper while typing. Tapping plus or minus leaves none. */
+.stepper:has(input:focus) { outline: 3px solid var(--dye); outline-offset: 1px; }
+.stepper input:focus-visible { outline: 0; }
+.stepper button:focus-visible { outline-offset: -3px; }
+.stepper button { display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
+.stepper button:active { background: var(--dye-wash); }
+.stepper button:disabled { opacity: 0.3; }
+.stepper button svg { width: 20px; height: 20px; }
+.stepper .value { display: flex; align-items: baseline; justify-content: center; gap: 3px; min-width: 0; align-self: center; border-inline: 1px solid var(--line); height: 100%; align-items: center; }
+.stepper input { width: 100%; min-width: 0; height: 100%; padding: 0; border: 0; background: none; outline: 0; text-align: right; font: 700 16px var(--font); font-variant-numeric: tabular-nums; user-select: text; }
+.stepper .unit { flex: none; padding-right: 7px; font-size: 12px; color: var(--ink-2); }
+.stepper .unit:empty { padding-right: 0; }
+.stepper .unit:empty + *, .stepper.plain input { text-align: center; }
+
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; border-radius: 10px; background: var(--well); }
+.seg label { position: relative; display: block; cursor: pointer; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg span { display: grid; place-items: center; align-content: center; gap: 3px; min-height: 40px; padding: 4px 6px; border-radius: 7px; color: var(--ink-2); text-align: center; line-height: 1.15; font-size: 13px; transition: background-color 120ms, color 120ms; }
+.seg input:checked + span { background: var(--face); color: var(--ink); font-weight: 700; box-shadow: 0 1px 2px rgb(23 33 28 / 0.22); }
+.seg input:focus-visible + span { outline: 3px solid var(--dye); outline-offset: 1px; }
+.seg svg { width: 46px; height: 28px; }
+.seg.tiles span { min-height: 62px; }
+.block { padding: 10px 0; }
+.block > .name { display: block; margin-bottom: 6px; }
+.row + .block, .block + .block { border-top: 1px solid var(--line); }
+
+.chips { display: flex; gap: 6px; margin: 0 -16px; padding: 4px 16px; overflow-x: auto; scroll-padding-inline: 16px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; min-width: 48px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--r-control); background: transparent; font: 400 14px var(--font); cursor: pointer; }
+.chip[aria-pressed="true"] { border-color: var(--dye); background: var(--dye-wash); color: var(--dye); font-weight: 700; }
+
+.switch { position: relative; flex: none; width: 56px; height: 44px; display: grid; place-items: center; cursor: pointer; }
+.switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.switch i { width: 50px; height: 28px; border: 1.5px solid var(--edge); border-radius: 15px; background: var(--well); transition: background-color 150ms, border-color 150ms; }
+.switch i::after { content: ""; display: block; width: 19px; height: 19px; margin: 3px; border-radius: 50%; background: var(--edge); transition: transform 150ms, background-color 150ms; }
+.switch input:checked + i { background: var(--dye-fill); border-color: var(--dye-fill); }
+.switch input:checked + i::after { transform: translateX(21px); background: #fff; }
+.switch input:focus-visible + i { outline: 3px solid var(--dye); outline-offset: 2px; }
+
+.select { position: relative; }
+.select select { width: 100%; min-height: 46px; padding: 0 38px 0 12px; border: 1px solid var(--edge); border-radius: var(--r-control); background: var(--face); appearance: none; cursor: pointer; }
+.select svg { position: absolute; right: 11px; top: 50%; width: 18px; height: 18px; translate: 0 -50%; pointer-events: none; }
+
+.text-field.mono { font-family: var(--mono); }
+.text-field { display: block; width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--edge); border-radius: var(--r-control); background: var(--face); user-select: text; }
+
+/* Angle: the protractor is the control. */
+.angle { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(128px, 1fr); align-items: center; gap: 8px; padding: 4px 0 2px; }
+.dial { display: block; width: 100%; touch-action: none; cursor: grab; border-radius: 10px; }
+.dial:active { cursor: grabbing; }
+.dial .metal { fill: var(--line); stroke: var(--edge); stroke-width: 1; }
+.dial .waste { fill: none; stroke: var(--edge); stroke-width: 1; stroke-dasharray: 4 3; }
+.dial .tick { stroke: var(--ink-2); stroke-width: 1; }
+.dial .tick.major { stroke: var(--ink); stroke-width: 1.5; }
+.dial .axis { stroke: var(--ink-2); stroke-width: 0.8; stroke-dasharray: 9 3 2 3; }
+.dial .sweep { fill: var(--dye); opacity: 0.16; }
+.dial .cut { stroke: var(--dye); stroke-width: 2.5; stroke-linecap: round; }
+.dial .knob { fill: var(--dye-fill); stroke: var(--face); stroke-width: 2.5; }
+.dial text { font: 400 10px var(--font); fill: var(--ink-2); stroke: var(--plate); stroke-width: 3px; paint-order: stroke; text-anchor: middle; dominant-baseline: central; }
+.dial .word { font: 400 9.5px var(--font); }
+.angle .reading { display: grid; justify-items: center; gap: 6px; }
+.angle .big { display: flex; align-items: baseline; justify-content: center; min-width: 118px; border-bottom: 2px solid var(--edge); }
+.angle .big:focus-within { border-color: var(--dye); }
+.angle .big input { height: 48px; margin: -3px 0 -5px; padding: 0; border: 0; background: none; text-align: right; font: 700 34px/1.1 var(--font); letter-spacing: -0.02em; user-select: text; }
+.angle .big input:focus { outline: 0; }
+.angle .big span { font: 700 28px/1 var(--font); }
+.angle .nudge { display: flex; gap: 6px; }
+.nudge .icon { border: 1px solid var(--edge); background: var(--face); width: 56px; }
+.presets { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; padding: 6px 0 12px; }
+.presets .chip { min-width: 0; padding: 0; }
+
+.around { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.around .side { display: grid; gap: 8px; justify-items: end; }
+.around .name { justify-self: start; }
+.dial .face { fill: transparent; stroke: transparent; stroke-width: 16; cursor: pointer; }
+.dial .face.on { stroke: var(--dye); stroke-width: 6; }

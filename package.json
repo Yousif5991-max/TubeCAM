@@ -1,0 +1,49 @@
+{
+  "name": "tubecam",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Offline 5-axis fiber-laser tube & pipe CAM for Android and PC — Starfire (.cnc), FSCUT/CypCut (.nc), OpenCascade WASM (STEP/IGES/BREP), and STL digital twin.",
+  "license": "MIT",
+  "homepage": "https://github.com/Yousif5991-max/tubecam",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Yousif5991-max/tubecam.git"
+  },
+  "keywords": [
+    "cad",
+    "cam",
+    "cnc",
+    "gcode",
+    "fiber-laser",
+    "tube-cutting",
+    "5-axis",
+    "starfire",
+    "fscut",
+    "opencascade",
+    "threejs",
+    "android"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:occt": "node build.mjs --with-occt",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
+    "@fontsource/b612": "6.0.0",
+    "@fontsource/jetbrains-mono": "6.0.1",
+    "htm": "3.1.1",
+    "preact": "11.3.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "optionalDependencies": {
+    "occt-import-js": "^0.0.23"
+  }
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Clean stencil silhouette for Android 13+ Material You themed icons -->
+    <!-- Isometric Tube Outline & Miter Bevel -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.4"
+        android:strokeLineJoin="round"
+        android:pathData="M24,60L50,48L66,40L73,59L56,68L24,80Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineJoin="round"
+        android:pathData="M50,48L56,68M33,56L33,76" />
+    <!-- 5-Axis Laser Head & Conical Nozzle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M55,22h12v7h-12zM55.5,31L66.5,31L63,40.5L59,40.5Z" />
+    <!-- Laser Beam & Sparks -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M61,41.5L61,49.5M66,48.5L82,43M66.5,52.5L84,54M64.5,56L79,66" />
+    <!-- Top-Left '+' CAD Mark -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M31,26v10M26,31h10" />
+</vector>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="32" height="32" role="img" aria-label="Offline PC Bundle">
+  <rect x="2" y="2" width="32" height="32" rx="8" fill="#0B1929" stroke="#28476E" stroke-width="1.4" />
+  <rect x="2" y="2" width="32" height="3.2" rx="1.6" fill="#2563EB" />
+  <rect x="8" y="10" width="20" height="13" rx="2" fill="none" stroke="#E2E8F0" stroke-width="1.8" />
+  <path d="M14,26.5h8 M18,23v3.5" stroke="#94A3B8" stroke-width="1.8" stroke-linecap="round" />
+  <polygon points="13,18.5 18,15.5 23,13.5 21,18.5" fill="#E03110" />
+  <circle cx="21" cy="14.5" r="1.7" fill="#FDE047" />
+</svg>
