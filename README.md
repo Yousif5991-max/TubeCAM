@@ -346,11 +346,11 @@ Ready-to-inspect shop-floor outputs live directly in [`samples/`](samples/) (and
 
 | File | Controller / Type | Specs & Geometry | Integrity / Notes |
 | :--- | :--- | :--- | :--- |
-| [`samples/01-starfire-handrail-bevel.cnc`](samples/01-starfire-handrail-bevel.cnc) | **Starfire `.cnc`** | `Ø60 × 3 mm` mild steel, `3 kW O2`, 45° bevel miter + cross holes | `CRC32-FNV: E8461ABB` · `0` dry-run errors |
+| [`samples/01-starfire-handrail-bevel.cnc`](samples/01-starfire-handrail-bevel.cnc) | **Starfire `.cnc`** | `Ø60.3 × 3.2 mm` mild steel, `800 mm`, `3 kW O2`, 45° bevel miter + holes + slot | `CRC32-FNV: E8461ABB` · `0` dry-run errors |
 | [`samples/01-starfire-handrail-bevel-setup.txt`](samples/01-starfire-handrail-bevel-setup.txt) | **EN/AR Setup Sheet** | Matching operator traveler, datum, gas bar, and 25% dry-run sign-off | Bilingual English + Arabic |
-| [`samples/02-fscut-egypt-gate-post.nc`](samples/02-fscut-egypt-gate-post.nc) | **FSCUT / CypCut `.nc`** | `60 × 30 × 2 mm` RHS (`6 m` Egypt preset), `3 kW O2`, explicit `G04` dwell | `CRC32-FNV: 5E2C2A99` · `M03`/`M05` paired |
+| [`samples/02-fscut-egypt-gate-post.nc`](samples/02-fscut-egypt-gate-post.nc) | **FSCUT / CypCut `.nc`** | `50 × 25 × 2 mm` RHS (`1200 mm`, Egypt preset), `3 kW O2`, explicit `G04` dwell | `CRC32-FNV: 5E2C2A99` · `M03`/`M05` paired |
 | [`samples/02-fscut-egypt-gate-post-fscut.json`](samples/02-fscut-egypt-gate-post-fscut.json) | **FSCUT Job Manifest** | Open `tubecam.fscut.job/v1` profile, kerf, pierce, and layer metadata | Machine-readable JSON sidecar |
-| [`samples/03-starfire-stainless-rack.cnc`](samples/03-starfire-stainless-rack.cnc) | **Starfire `.cnc`** | `40 × 40 × 2 mm` `SS304`, `3 kW N2` (`14 bar`), slots + coped saddle | `CRC32-FNV: 3BBAC1A1` · Nitrogen clean cut |
+| [`samples/03-starfire-stainless-rack.cnc`](samples/03-starfire-stainless-rack.cnc) | **Starfire `.cnc`** | `40 × 40 × 1.5 mm` `SS304`, `600 mm`, `2 kW N2` (`11 bar`), 4-hole rail | `CRC32-FNV: 3BBAC1A1` · Nitrogen clean cut |
 | [`samples/04-front-chuck-3jaw-160.stl`](samples/04-front-chuck-3jaw-160.stl) | **Digital-Twin `.stl`** | `Ø160 mm` 3-jaw pneumatic tube-laser chuck (`164` triangles, binary STL) | Load in **Settings → Digital Twin → Front Chuck** |
 
 - **Interactive Visual Engineering Datasheet:** Open [`docs/datasheet.html`](docs/datasheet.html) in any browser to explore interactive `1–6 kW` speed charts, controller dialect diffs, and safety-gate diagrams.

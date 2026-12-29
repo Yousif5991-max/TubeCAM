@@ -403,6 +403,36 @@ export function createStore() {
       state = { ...state, jobs: [next, ...state.jobs] };
       this.openJob(next.id);
     },
+    loadSample(sample) {
+      if (!sample || typeof sample.buildJob !== 'function') return;
+      const rawPatch = sample.machinePatch ?? {};
+      const nextSf = { ...state.machine.starfire, ...(rawPatch.starfire ?? {}) };
+      const nextCtrl = rawPatch.controller ?? state.machine.controller;
+      if (nextCtrl === 'fscut' && nextSf.dwellMode === 'internal') nextSf.dwellMode = 'G04P';
+      const nextMachine = sanitizeMachine({ ...state.machine, ...rawPatch, starfire: nextSf });
+      const next = sample.buildJob();
+      const jobsNow = [next, ...state.jobs.filter(j => j.name !== next.name)];
+      past = [];
+      future = [];
+      lastEdit = { key: null, at: 0 };
+      saveLocal('machine', nextMachine);
+      saveLocal('jobs', jobsNow);
+      set({
+        machine: nextMachine,
+        job: next,
+        jobs: jobsNow,
+        plan: createPlan(next, nextMachine, mm => length(mm, nextMachine.units)),
+        editing: null,
+        adding: false,
+        proposal: null,
+        proposed: [],
+        talk: [],
+        toast: null,
+        dialog: null,
+        refit: state.refit + 1,
+      });
+      this.toast(`Loaded sample: ${next.name}. Verify with laser OFF.`);
+    },
     removeJob(id) {
       const before = state.jobs;
       const beforeJob = state.job;

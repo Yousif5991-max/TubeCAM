@@ -140,6 +140,96 @@ export function blankJob() {
 }
 
 /**
+ * Built-in verified shop-floor sample jobs (matching samples/01..03).
+ * Tapping one loads both the parametric tube/cuts and its matching machine preset.
+ */
+export const SAMPLE_JOBS = [
+  {
+    id: 'handrail-bevel',
+    label: '01 Handrail Bevel (Starfire 3 kW)',
+    note: 'Ø60.3 × 3.2 mm · 800 mm · 45° bevel miter + 3 holes + slot',
+    machinePatch: {
+      controller: 'starfire',
+      laserPowerKw: 3,
+      bevelMode: 'normal',
+      bevelLimit: 45,
+      travelX: 6000,
+      chuckKeepOut: 150,
+      laserOn: '',
+      laserOff: '',
+      starfire: { model: 'SF-2200S', feedMode: 'G94', dwellMode: 'G04P', endCode: 'M30', kerfCancel: true, g17: true },
+    },
+    buildJob: () => ({
+      id: newId(),
+      name: 'Handrail 5-Axis Bevel',
+      tube: { shape: 'round', od: 60.3, width: 60, height: 40, corner: 6, wall: 3.2, length: 800, material: 'mild' },
+      left: newEnd('none'),
+      right: { ...newEnd('miter'), angle: 45 },
+      openings: [
+        { ...newOpening('slot', 420), length: 40, width: 14 },
+        { ...newOpening('hole', 540), size: 14, count: 3, pitch: 35 },
+      ],
+      process: {},
+    }),
+  },
+  {
+    id: 'egypt-gate-post',
+    label: '02 EG Gate Post (FSCUT 3 kW)',
+    note: '50 × 25 × 2 mm · 1200 mm · lock rect + 2 hinge holes (.nc)',
+    machinePatch: {
+      controller: 'fscut',
+      laserPowerKw: 3,
+      bevelMode: 'vertical',
+      bevelLimit: 45,
+      travelX: 6000,
+      chuckKeepOut: 150,
+      laserOn: '',
+      laserOff: '',
+      starfire: { model: 'SF-2100C', feedMode: 'G94', dwellMode: 'G04P', endCode: 'M30', kerfCancel: true, g17: true },
+    },
+    buildJob: () => ({
+      id: newId(),
+      name: 'Egypt Gate Post 50x25',
+      tube: { shape: 'rect', od: 60.3, width: 50, height: 25, corner: 4, wall: 2.0, length: 1200, material: 'mild' },
+      left: newEnd('none'),
+      right: newEnd('straight'),
+      openings: [
+        { ...newOpening('hole', 380), size: 12, count: 2, pitch: 80 },
+        { ...newOpening('rect', 760), length: 45, width: 20, corner: 3 },
+      ],
+      process: {},
+    }),
+  },
+  {
+    id: 'stainless-rack',
+    label: '03 SS304 Frame (Starfire 2 kW N2)',
+    note: '40 × 40 × 1.5 mm · 600 mm · stainless 4-hole rail',
+    machinePatch: {
+      controller: 'starfire',
+      laserPowerKw: 2,
+      bevelMode: 'vertical',
+      bevelLimit: 45,
+      travelX: 6000,
+      chuckKeepOut: 120,
+      laserOn: '',
+      laserOff: '',
+      starfire: { model: 'SF-2100C', feedMode: 'G94', dwellMode: 'G04P', endCode: 'M30', kerfCancel: true, g17: true },
+    },
+    buildJob: () => ({
+      id: newId(),
+      name: 'Stainless 304 Frame 40x40',
+      tube: { shape: 'square', od: 60.3, width: 40, height: 40, corner: 3, wall: 1.5, length: 600, material: 'stainless' },
+      left: newEnd('none'),
+      right: newEnd('straight'),
+      openings: [
+        { ...newOpening('hole', 260), size: 12, count: 4, pitch: 55 },
+      ],
+      process: {},
+    }),
+  },
+];
+
+/**
  * Default machine profile: 5-axis Fiber Laser tube cutter
  * (X/Y/Z linear head + B bevel axis [B0 vertical] + A fixed rotary chuck)
  * controlled by Starfire SF-2100/2200/2300 series CNC.

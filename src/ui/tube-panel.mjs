@@ -1,7 +1,7 @@
 /** The stock: section, wall, length, material, and 1–6 kW fiber-laser cutting parameters. */
 
 import { useEffect, useRef } from 'preact/hooks';
-import { COMMON_SIZES } from '../engine/defaults.mjs';
+import { COMMON_SIZES, SAMPLE_JOBS } from '../engine/defaults.mjs';
 import { processLimit, tubeLimit } from '../engine/limits.mjs';
 import { ASSIST_GASES, LASER_POWERS_KW, MATERIALS } from '../engine/materials.mjs';
 import { estimateCutPhysics } from '../engine/process-physics.mjs';
@@ -43,6 +43,12 @@ export function TubePanel() {
 
   return html`<div class="panel">
     ${plan.checks.filter(c => c.source === 'tube').map(c => html`<${Notice} key=${c.code || c.text} level=${c.level}>${c.text}</${Notice}>`)}
+    <h2 class="sub" style="margin-top:0">Sample jobs (1-tap)</h2>
+    <div class="chips" role="group" aria-label="Built-in sample jobs">
+      ${SAMPLE_JOBS.map(s => html`<button type="button" class="chip" key=${s.id} title=${s.note}
+        aria-pressed=${job.name === s.buildJob().name}
+        onClick=${() => store.loadSample(s)}>${s.label}</button>`)}
+    </div>
     <${Segmented} tiles label="Tube shape" value=${tube.shape} onChange=${shape => store.editTube({ shape })}
       options=${SHAPES.map(([value, label]) => ({ value, label, glyph: html`<${SectionGlyph} shape=${value} />` }))} />
     <div class="chips" ref=${chips} role="group" aria-label="Common sizes"
