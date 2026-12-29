@@ -32,9 +32,9 @@ function DigitalTwinMeshes() {
     try {
       const buffer = await file.arrayBuffer();
       const parsed = parseStlBuffer(buffer);
+      // Drop raw file bytes immediately after single parse so up to 25 MB is freed right away.
       const sizeStr = parsed.size.join(' \u00d7 ');
-      const meta = { name: file.name, buffer, triangles: parsed.triangles, size: parsed.size };
-      parsed.geometry.dispose();
+      const meta = { id: `${Date.now()}-${file.name}`, name: file.name, parsed, triangles: parsed.triangles, size: parsed.size };
       store.set({ twinMeshes: { ...store.get().twinMeshes, [slot]: meta } });
       store.toast(`Loaded ${file.name} (${parsed.triangles.toLocaleString()} tris, ${sizeStr} mm).`);
     } catch (err) {
@@ -48,7 +48,7 @@ function DigitalTwinMeshes() {
   };
   return html`
     <h3>Digital Twin STL Meshes</h3>
-    <p class="hint">Load real CAD <code>.stl</code> files (binary or ASCII, max 25 MB) into the 3D viewport. Kept in memory only (not saved to localStorage).</p>
+    <p class="hint">Load real CAD <code>.stl</code> files (binary or ASCII, max 25 MB) into the 3D viewport. Parsed once; raw file bytes are freed immediately.</p>
     <div class="rows">
       ${TWIN_SLOTS.map(slot => {
         const entry = twinMeshes[slot.id];

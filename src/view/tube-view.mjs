@@ -168,11 +168,10 @@ export class TubeView {
       this.controls.zoomSpeed = 0.9;
       this.controls.addEventListener('change', this.#invalidate);
       this.controls.addEventListener('start', () => { this.tween = null; });
-      // Defer synchronous PMREM cubemap generation until after first paint.
-      this.envFrame = requestAnimationFrame(() => {
-        this.envFrame = 0;
-        if (this.disposed) return;
-        this.envTimer = setTimeout(() => {
+      // Defer PMREM cubemap generation until browser is idle after first paint.
+      const scheduleEnv = () => {
+        if (this.disposed || this.contextLost) return;
+        const run = () => {
           this.envTimer = 0;
           if (this.disposed || this.contextLost) return;
           try {
@@ -181,7 +180,18 @@ export class TubeView {
           } catch {
             // Keep direct lighting fallback if PMREM shader compilation fails on-device.
           }
-        }, 0);
+        };
+        if (typeof globalThis.requestIdleCallback === 'function') {
+          this.envTimer = globalThis.requestIdleCallback(run, { timeout: 2000 });
+          this.envIsIdle = true;
+        } else {
+          this.envTimer = setTimeout(run, 180);
+          this.envIsIdle = false;
+        }
+      };
+      this.envFrame = requestAnimationFrame(() => {
+        this.envFrame = 0;
+        scheduleEnv();
       });
     } catch (err) {
       this.dispose();
@@ -881,7 +891,8 @@ export class TubeView {
       this.envFrame = 0;
     }
     if (this.envTimer) {
-      clearTimeout(this.envTimer);
+      if (this.envIsIdle && typeof globalThis.cancelIdleCallback === 'function') globalThis.cancelIdleCallback(this.envTimer);
+      else clearTimeout(this.envTimer);
       this.envTimer = 0;
     }
     this.handlers.onContextLost?.();
@@ -935,12 +946,12 @@ export class TubeView {
     this.handlers.onFrame?.(this);
   }
 
-  /** Loads a real `.stl` CAD mesh into a machine digital-twin slot (memory-safe, replaces prior). */
-  setTwinMesh(slot, arrayBuffer, name = slot) {
+  /** Mounts an already-parsed STL object (avoids double-parsing and raw ArrayBuffer retention). */
+  setTwinGeometry(slot, parsed, name = slot) {
     const spec = TWIN_SLOT_MAP[slot];
     if (!spec) throw new Error(`Unknown digital-twin slot: ${slot}`);
+    if (!parsed?.geometry) throw new Error('Invalid parsed STL geometry.');
     this.clearTwinMesh(slot);
-    const parsed = parseStlBuffer(arrayBuffer);
     const mesh = createTwinMeshObject(slot, parsed, name);
     const parent = spec.rotates ? this.rotor : this.scene;
     parent.add(mesh);
@@ -948,6 +959,12 @@ export class TubeView {
     if (slot === 'frontChuck' && this.chuck) this.chuck.visible = false;
     this.#invalidate();
     return this.twinMeshes.get(slot).meta;
+  }
+
+  /** Loads a real `.stl` CAD mesh from raw bytes into a machine digital-twin slot. */
+  setTwinMesh(slot, arrayBuffer, name = slot) {
+    const parsed = parseStlBuffer(arrayBuffer);
+    return this.setTwinGeometry(slot, parsed, name);
   }
 
   /** Removes and disposes any loaded STL mesh from a machine digital-twin slot. */
@@ -979,7 +996,8 @@ export class TubeView {
       this.envFrame = 0;
     }
     if (this.envTimer) {
-      clearTimeout(this.envTimer);
+      if (this.envIsIdle && typeof globalThis.cancelIdleCallback === 'function') globalThis.cancelIdleCallback(this.envTimer);
+      else clearTimeout(this.envTimer);
       this.envTimer = 0;
     }
     this.canvas?.removeEventListener?.('pointerdown', this.#down);

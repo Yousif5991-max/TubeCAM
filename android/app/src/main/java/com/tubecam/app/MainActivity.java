@@ -3,18 +3,24 @@ package com.tubecam.app;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -26,6 +32,7 @@ public class MainActivity extends Activity {
     private static final String APP_ORIGIN = "https://" + ASSET_HOST + "/";
     private static final String APP = APP_ORIGIN + "index.html";
 
+    private FrameLayout root;
     private WebView web;
     private TubeHost host;
 
@@ -34,22 +41,38 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         WebView.setWebContentsDebuggingEnabled((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0);
 
-        FrameLayout root = new FrameLayout(this);
-        web = new WebView(this);
-        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        root = new FrameLayout(this);
         setContentView(root);
         keepClearOfSystemBars(root);
+        mountWebView(state);
+    }
 
-        WebSettings settings = web.getSettings();
+    private void mountWebView(Bundle state) {
+        if (host != null) {
+            host.shutdown();
+            host = null;
+        }
+        if (web != null) {
+            root.removeView(web);
+            web.destroy();
+            web = null;
+        }
+        root.removeAllViews();
+
+        WebView next = new WebView(this);
+        web = next;
+        root.addView(next, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        WebSettings settings = next.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
         settings.setMediaPlaybackRequiresUserGesture(true);
 
-        host = new TubeHost(this, web);
-        web.addJavascriptInterface(host, "TubeHost");
-        web.setWebViewClient(new WebViewClient() {
+        host = new TubeHost(this, next);
+        next.addJavascriptInterface(host, "TubeHost");
+        next.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri url = request.getUrl();
@@ -80,8 +103,59 @@ public class MainActivity extends Activity {
                 }
                 return true;
             }
+
+            @Override
+            public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+                // Prevent whole-app crash when Android kills the WebView renderer (OOM or GPU reset).
+                if (host != null) {
+                    host.shutdown();
+                    host = null;
+                }
+                if (view != null) {
+                    root.removeView(view);
+                    view.destroy();
+                }
+                if (web == view) web = null;
+                showRendererRecovery(detail != null && detail.didCrash());
+                return true;
+            }
         });
-        if (state == null || web.restoreState(state) == null) web.loadUrl(APP);
+        if (state == null || next.restoreState(state) == null) next.loadUrl(APP);
+    }
+
+    private void showRendererRecovery(boolean didCrash) {
+        if (isFinishing() || isDestroyed()) return;
+        root.removeAllViews();
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(Gravity.CENTER);
+        card.setBackgroundColor(Color.parseColor("#F1F4F8"));
+        int pad = (int) (24 * getResources().getDisplayMetrics().density);
+        card.setPadding(pad, pad, pad, pad);
+
+        TextView title = new TextView(this);
+        title.setText(didCrash ? "3D view restarted" : "Display paused by Android");
+        title.setTextColor(Color.parseColor("#0B1929"));
+        title.setTextSize(18f);
+        title.setGravity(Gravity.CENTER);
+        card.addView(title);
+
+        TextView msg = new TextView(this);
+        msg.setText("Your saved parts and machine settings are safe. Tap below to reload TubeCAM.");
+        msg.setTextColor(Color.parseColor("#475569"));
+        msg.setTextSize(14f);
+        msg.setGravity(Gravity.CENTER);
+        msg.setPadding(0, pad / 2, 0, pad);
+        card.addView(msg);
+
+        Button retry = new Button(this);
+        retry.setText("Reload TubeCAM");
+        retry.setTextColor(Color.WHITE);
+        retry.setBackgroundColor(Color.parseColor("#E03110"));
+        retry.setOnClickListener(v -> mountWebView(null));
+        card.addView(retry);
+
+        root.addView(card, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
     }
 
     private static String mimeFor(String path) {
@@ -123,6 +197,10 @@ public class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
+        if (web == null) {
+            super.onBackPressed();
+            return;
+        }
         web.evaluateJavascript("globalThis.tubecamBack ? String(globalThis.tubecamBack()) : 'false'", handled -> {
             if (!"\"true\"".equals(handled)) super.onBackPressed();
         });
@@ -131,13 +209,19 @@ public class MainActivity extends Activity {
     @Override
     protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
-        web.saveState(state);
+        if (web != null) web.saveState(state);
     }
 
     @Override
     protected void onDestroy() {
-        host.shutdown();
-        web.destroy();
+        if (host != null) {
+            host.shutdown();
+            host = null;
+        }
+        if (web != null) {
+            web.destroy();
+            web = null;
+        }
         super.onDestroy();
     }
 }

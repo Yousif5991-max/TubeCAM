@@ -78,50 +78,95 @@ export function Stage({ player, viewApi }) {
     }
   }, []);
 
+  const loadedSlots = useRef(new Map());
   useEffect(() => {
-    const onDrag = event => {
-      const { job, plan: now } = latest.current;
-      if (event.phase === 'start') drag.current = job.openings.find(o => o.id === event.source);
-      if (event.phase === 'move') store.editOpening(event.source, dragged(drag.current, event, job, now.profile), 'drag');
-      if (event.phase === 'end') store.settle();
+    let active = true;
+    let timer = 0;
+    let watch = null;
+    let stop = null;
+    const syncTwin = v => {
+      const twin = latest.current.twinMeshes ?? {};
+      const prev = loadedSlots.current;
+      for (const slot of [...prev.keys()]) {
+        if (!twin[slot]) {
+          v.clearTwinMesh(slot);
+          prev.delete(slot);
+        }
+      }
+      for (const [slot, item] of Object.entries(twin)) {
+        const key = item.id ?? item.parsed ?? item.buffer;
+        if (prev.get(slot) === key) continue;
+        try {
+          if (item.parsed?.geometry) v.setTwinGeometry(slot, item.parsed, item.name);
+          else if (item.buffer) v.setTwinMesh(slot, item.buffer, item.name);
+          prev.set(slot, key);
+        } catch (err) {
+          store.toast(err?.message || `Could not load ${slot} STL.`);
+        }
+      }
     };
-    const onPick = source => {
-      const { tab: on, proposal } = latest.current;
-      if (on === 'simulate' || proposal) return;
-      if (on === 'gcode') store.set({ codeAt: source });
-      else if (source) store.openCut(source);
-      else if (on === 'cuts') store.set({ editing: null });
-    };
-    const onFrame = v => render(html`<g>${stageNotes(v, latest.current)}</g>`, overlay.current);
-    const onContextLost = () => {
-      player.pause();
-      setContextLost(true);
-    };
-    const onContextRestored = () => {
-      setContextLost(false);
-    };
-    try {
-      view.current = new TubeView(canvas.current, { onPick, onDrag, onFrame, onContextLost, onContextRestored });
-    } catch {
-      setFailed(true);
-      return undefined;
-    }
-    const v = view.current;
-    if (viewApi) {
-      viewApi.current = {
-        setPlayback: pb => v.setPlayback(pb),
-        setCameraPreset: preset => v.setCameraPreset(preset),
-        fit: () => v.fit(),
+    const init = () => {
+      if (!active || !canvas.current) return;
+      const onDrag = event => {
+        const { job, plan: now } = latest.current;
+        if (event.phase === 'start') drag.current = job.openings.find(o => o.id === event.source);
+        if (event.phase === 'move') store.editOpening(event.source, dragged(drag.current, event, job, now.profile), 'drag');
+        if (event.phase === 'end') store.settle();
       };
-    }
-    const watch = new ResizeObserver(([entry]) => v.resize(clearFor(entry.contentRect.height)));
-    watch.observe(canvas.current.parentElement);
-    const stop = player.subscribe((clock, jump) => v.setTime(clock.time, jump));
+      const onPick = source => {
+        const { tab: on, proposal } = latest.current;
+        if (on === 'simulate' || proposal) return;
+        if (on === 'gcode') store.set({ codeAt: source });
+        else if (source) store.openCut(source);
+        else if (on === 'cuts') store.set({ editing: null });
+      };
+      const onFrame = v => render(html`<g>${stageNotes(v, latest.current)}</g>`, overlay.current);
+      const onContextLost = () => {
+        player.pause();
+        setContextLost(true);
+      };
+      const onContextRestored = () => {
+        setContextLost(false);
+      };
+      try {
+        view.current = new TubeView(canvas.current, { onPick, onDrag, onFrame, onContextLost, onContextRestored });
+      } catch {
+        setFailed(true);
+        return;
+      }
+      const v = view.current;
+      if (viewApi) {
+        viewApi.current = {
+          setPlayback: pb => v.setPlayback(pb),
+          setCameraPreset: preset => v.setCameraPreset(preset),
+          fit: () => v.fit(),
+        };
+      }
+      watch = new ResizeObserver(([entry]) => v.resize(clearFor(entry.contentRect.height)));
+      watch.observe(canvas.current.parentElement);
+      stop = player.subscribe((clock, jump) => v.setTime(clock.time, jump));
+      // Hydrate initial state once deferred WebGL scene is ready.
+      const now = latest.current;
+      const openNow = now.tab === 'cuts' ? now.editing : null;
+      const markedNow = openNow ? [openNow] : now.proposed;
+      v.setPlan(now.plan, { refit: true });
+      v.setLook({ mode: MODES[now.tab] ?? 'part', marked: markedNow, editing: openNow, flat: now.flat });
+      syncTwin(v);
+    };
+    // Defer WebGL initialization past first DOM paint so startup UI is immediately interactive.
+    const raf = requestAnimationFrame(() => {
+      timer = setTimeout(init, 0);
+    });
     return () => {
-      watch.disconnect();
-      stop();
+      active = false;
+      cancelAnimationFrame(raf);
+      if (timer) clearTimeout(timer);
+      watch?.disconnect();
+      stop?.();
       if (viewApi) viewApi.current = {};
-      v.dispose();
+      view.current?.dispose();
+      view.current = null;
+      loadedSlots.current.clear();
     };
   }, []);
 
@@ -134,9 +179,8 @@ export function Stage({ player, viewApi }) {
     view.current?.setLook({ mode: MODES[tab] ?? 'part', marked, editing: open, flat });
   }, [tab, marked, open, flat]);
 
-  // Sync loaded digital-twin STL meshes into the live TubeView (memory-only, never localStorage).
+  // Sync loaded digital-twin STL meshes into the live TubeView (single-parse, zero raw buffer retention).
   const twinMeshes = state.twinMeshes ?? {};
-  const loadedSlots = useRef(new Map());
   useEffect(() => {
     const v = view.current;
     if (!v) return;
@@ -148,10 +192,12 @@ export function Stage({ player, viewApi }) {
       }
     }
     for (const [slot, item] of Object.entries(twinMeshes)) {
-      if (prev.get(slot) === item.buffer) continue;
+      const key = item.id ?? item.parsed ?? item.buffer;
+      if (prev.get(slot) === key) continue;
       try {
-        v.setTwinMesh(slot, item.buffer, item.name);
-        prev.set(slot, item.buffer);
+        if (item.parsed?.geometry) v.setTwinGeometry(slot, item.parsed, item.name);
+        else if (item.buffer) v.setTwinMesh(slot, item.buffer, item.name);
+        prev.set(slot, key);
       } catch (err) {
         store.toast(err?.message || `Could not load ${slot} STL.`);
       }
