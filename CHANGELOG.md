@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to **TubeCAM** ([`Yousif5991-max/tubecam`](https://github.com/Yousif5991-max/tubecam)) are documented here.
+All notable changes to **TubeCAM** ([`Yousif5991-max/TubeCAM`](https://github.com/Yousif5991-max/TubeCAM)) are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
@@ -8,7 +8,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- **Standalone Repository Isolation:** Migrated TubeCAM out of the `ECC` monorepo into its dedicated standalone home at `https://github.com/Yousif5991-max/tubecam` with zero unrelated dependencies and dedicated cross-platform GitHub Actions CI (`.github/workflows/ci.yml`).
+- **Standalone Repository Isolation:** Migrated TubeCAM out of the `ECC` monorepo into its dedicated standalone home at `https://github.com/Yousif5991-max/TubeCAM` with zero unrelated dependencies and dedicated cross-platform GitHub Actions CI (`.github/workflows/ci.yml`).
 - **New 5-Axis Fiber-Laser Adaptive App Icon & Web Favicon:**
   - Added layered Android adaptive launcher vectors (`ic_launcher_background.xml`, `ic_launcher_foreground.xml`, `ic_launcher_monochrome.xml`, `ic_launcher_round.xml`) featuring an isometric 3D beveled structural steel tube, glowing vermilion 45° laser-cut miter kerf, tapered copper 5-axis laser nozzle, incandescent beam, and molten spark spray.
   - Added high-resolution vector `docs/assets/app-icon.svg` and inline data-URI SVG `<link rel="icon">` in `src/index.html`.

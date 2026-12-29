@@ -4,10 +4,10 @@
   "private": true,
   "description": "Offline 5-axis fiber-laser tube & pipe CAM for Android and PC — Starfire (.cnc), FSCUT/CypCut (.nc), OpenCascade WASM (STEP/IGES/BREP), and STL digital twin.",
   "license": "MIT",
-  "homepage": "https://github.com/Yousif5991-max/tubecam",
+  "homepage": "https://github.com/Yousif5991-max/TubeCAM",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Yousif5991-max/tubecam.git"
+    "url": "https://github.com/Yousif5991-max/TubeCAM.git"
   },
   "keywords": [
     "cad",

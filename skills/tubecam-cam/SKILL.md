@@ -5,7 +5,7 @@ description: Build, test, audit, and package TubeCAM (5-axis Starfire & FSCUT/Cy
 
 # TubeCAM CAM Skill
 
-Use this skill when modifying, auditing, testing, or packaging **TubeCAM** (`https://github.com/Yousif5991-max/tubecam`).
+Use this skill when modifying, auditing, testing, or packaging **TubeCAM** (`https://github.com/Yousif5991-max/TubeCAM`).
 
 ## Quick Commands
 

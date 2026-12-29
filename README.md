@@ -11,13 +11,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yousif5991-max/tubecam/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Yousif5991-max/tubecam/ci.yml?branch=main&amp;style=flat-square&amp;logo=githubactions&amp;logoColor=white&amp;label=CI%20%26%20APK" alt="CI &amp; APK Build" /></a>
-  <a href="https://github.com/Yousif5991-max/tubecam/releases/latest"><img src="https://img.shields.io/github/v/release/Yousif5991-max/tubecam?style=flat-square&amp;color=e03110&amp;label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Yousif5991-max/TubeCAM/ci.yml?branch=main&amp;style=flat-square&amp;logo=githubactions&amp;logoColor=white&amp;label=CI%20%26%20APK" alt="CI &amp; APK Build" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest"><img src="https://img.shields.io/github/v/release/Yousif5991-max/TubeCAM?style=flat-square&amp;color=e03110&amp;label=Release" alt="Latest Release" /></a>
   <a href="tests/"><img src="https://img.shields.io/badge/Tests-105%20%2F%20105%20Passing-10b981?style=flat-square" alt="105/105 Tests Passing" /></a>
-  <a href="https://github.com/Yousif5991-max/tubecam/releases/latest"><img src="https://img.shields.io/badge/Android_APK-3.80_MiB-e03110?style=flat-square&amp;logo=android&amp;logoColor=white" alt="Android APK 3.80 MiB" /></a>
-  <a href="https://github.com/Yousif5991-max/tubecam/releases/latest"><img src="https://img.shields.io/badge/Offline_PC-3.40_MiB-2563eb?style=flat-square&amp;logo=windows&amp;logoColor=white" alt="Offline PC 3.40 MiB" /></a>
-  <a href="https://github.com/Yousif5991-max/tubecam/stargazers"><img src="https://img.shields.io/github/stars/Yousif5991-max/tubecam?style=flat-square&amp;color=f59e0b" alt="GitHub Stars" /></a>
-  <a href="https://github.com/Yousif5991-max/tubecam/network/members"><img src="https://img.shields.io/github/forks/Yousif5991-max/tubecam?style=flat-square" alt="GitHub Forks" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest"><img src="https://img.shields.io/badge/Android_APK-3.80_MiB-e03110?style=flat-square&amp;logo=android&amp;logoColor=white" alt="Android APK 3.80 MiB" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest"><img src="https://img.shields.io/badge/Offline_PC-3.40_MiB-2563eb?style=flat-square&amp;logo=windows&amp;logoColor=white" alt="Offline PC 3.40 MiB" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/stargazers"><img src="https://img.shields.io/github/stars/Yousif5991-max/TubeCAM?style=flat-square&amp;color=f59e0b" alt="GitHub Stars" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/network/members"><img src="https://img.shields.io/github/forks/Yousif5991-max/TubeCAM?style=flat-square" alt="GitHub Forks" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f172a?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -35,7 +35,7 @@
 > [!IMPORTANT]
 > **Standalone Home & Safety-Critical Notice**
 >
-> - **Official Repository:** TubeCAM now lives in its own isolated home at [`Yousif5991-max/tubecam`](https://github.com/Yousif5991-max/tubecam) — zero monorepo overhead, dedicated Android/Windows/Linux CI, and verified GitHub Releases.
+> - **Official Repository:** TubeCAM now lives in its own isolated home at [`Yousif5991-max/TubeCAM`](https://github.com/Yousif5991-max/TubeCAM) — zero monorepo overhead, dedicated Android/Windows/Linux CI, and verified GitHub Releases.
 > - **100% Offline CAD/CAM:** Ships the real C++ **OpenCascade (`occt-import-js`)** `STEP`/`IGES`/`BREP` geometry kernel inside a **3.80 MiB** Android APK and a **3.40 MiB** Windows/Linux/macOS desktop bundle.
 > - **No Subscriptions or Cloud Lock-In:** Runs completely offline on shop-floor phones, tablets, and air-gapped PCs without internet access.
 > - **Mandatory Hardware Dry Run:** Every exported `.cnc` or `.nc` program **must** undergo a supervised **single-block laser-OFF dry run at 25% feed** on the machine before live cutting ([`docs/STARFIRE_SHOP_FLOOR_CHECKLIST.md`](docs/STARFIRE_SHOP_FLOOR_CHECKLIST.md)).
@@ -43,14 +43,14 @@
 <table align="center">
   <tr>
     <td width="33%" align="center">
-      <a href="https://github.com/Yousif5991-max/tubecam/releases/latest">
+      <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest">
         <img src="docs/assets/mark-apk.svg" alt="Android APK" width="28" height="28" /><br />
         <strong>Android APK (3.80 MiB)</strong><br />
         <sub>Offline STEP/IGES + 5-axis sim + Downloads export</sub>
       </a>
     </td>
     <td width="33%" align="center">
-      <a href="https://github.com/Yousif5991-max/tubecam/releases/latest">
+      <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest">
         <img src="docs/assets/mark-pc.svg" alt="Offline PC Bundle" width="28" height="28" /><br />
         <strong>Offline PC Zip (3.40 MiB)</strong><br />
         <sub>1-click Windows .bat &amp; Linux/macOS .sh workstation</sub>
@@ -275,7 +275,7 @@ Choose the single workflow that matches your device — all paths run the exact 
 
 ### Path 1 — Android Phone or Tablet (Recommended for Shop Floor)
 
-- **Download:** Grab `tubecam-v0.2.0-*-debug.apk` (`3.80 MiB`) from [**Latest Releases**](https://github.com/Yousif5991-max/tubecam/releases/latest) (or the latest green [**GitHub Actions `tubecam-apk` artifact**](https://github.com/Yousif5991-max/tubecam/actions/workflows/ci.yml)).
+- **Download:** Grab `tubecam-v0.2.0-*-debug.apk` (`3.80 MiB`) from [**Latest Releases**](https://github.com/Yousif5991-max/TubeCAM/releases/latest) (or the latest green [**GitHub Actions `tubecam-apk` artifact**](https://github.com/Yousif5991-max/TubeCAM/actions/workflows/ci.yml)).
 - **Install:** Open the `.apk` on Android 10+ (`API 29–35`), or install over ADB:
 
 ```bash
@@ -291,7 +291,7 @@ adb install -r tubecam-v0.2.0-debug.apk
 
 ### Path 2 — Offline Windows, Linux, or macOS PC (`3.40 MiB` Bundle)
 
-- **Download:** Grab `tubecam-pc-offline.zip` from [**Latest Releases**](https://github.com/Yousif5991-max/tubecam/releases/latest) and extract it anywhere (including an air-gapped shop PC).
+- **Download:** Grab `tubecam-pc-offline.zip` from [**Latest Releases**](https://github.com/Yousif5991-max/TubeCAM/releases/latest) and extract it anywhere (including an air-gapped shop PC).
 - **Launch with one click:**
   - **Windows:** Double-click `START-WINDOWS.bat` (auto-detects `python`, `py`, or `node` and opens `http://127.0.0.1:8765`).
   - **Linux / macOS:** Run `./START-LINUX-MAC.sh` in terminal.
@@ -300,8 +300,8 @@ adb install -r tubecam-v0.2.0-debug.apk
 ### Path 3 — Build & Test from Source (Developers)
 
 ```bash
-git clone https://github.com/Yousif5991-max/tubecam.git
-cd tubecam
+git clone https://github.com/Yousif5991-max/TubeCAM.git
+cd TubeCAM
 
 # 1. Clean deterministic install (no lifecycle scripts required)
 npm ci --include=optional --ignore-scripts
@@ -441,7 +441,7 @@ Designed around standard **6,000 mm (`6 m`)** structural hollow-section stock le
 <br />
 
 - **`v0.2.0` (Current — Standalone Release):**
-  - Isolated TubeCAM into [`Yousif5991-max/tubecam`](https://github.com/Yousif5991-max/tubecam) with dedicated cross-platform GitHub Actions CI (`ci.yml`) building Android APK + offline PC zip + sample pack.
+  - Isolated TubeCAM into [`Yousif5991-max/TubeCAM`](https://github.com/Yousif5991-max/TubeCAM) with dedicated cross-platform GitHub Actions CI (`ci.yml`) building Android APK + offline PC zip + sample pack.
   - Designed and integrated the new **5-axis fiber-laser adaptive Android launcher icon**, monochrome Android 13+ stencil, web SVG favicon, and `#0B1929` / `#E03110` native window chrome.
   - Bundled verified `.cnc`, `.nc`, `-fscut.json`, `-setup.txt`, and `160 mm` 3-jaw chuck `.stl` samples in [`samples/`](samples/) plus 1-click offline PC launchers in [`scripts/launchers/`](scripts/launchers/).
   - Completed the **SigmaTUBE SW × SolidWorks** industrial UI theme and flagship bilingual EN/AR documentation.
@@ -484,7 +484,7 @@ Designed around standard **6,000 mm (`6 m`)** structural hollow-section stock le
 ## Repository Map
 
 ```text
-tubecam/
+TubeCAM/
 ├── .github/workflows/ci.yml        # Cross-platform Node 22 tests (105), PC zip & Android APK CI
 ├── android/                        # Zero-dependency Java 17 Android APK shell (API 29–35)
 │   └── app/src/main/
@@ -523,11 +523,11 @@ tubecam/
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#Yousif5991-max/tubecam&amp;Date">
+  <a href="https://star-history.com/#Yousif5991-max/TubeCAM&amp;Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Yousif5991-max/tubecam&amp;type=Date&amp;theme=dark" />
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Yousif5991-max/tubecam&amp;type=Date" />
-      <img alt="TubeCAM Star History Chart" src="https://api.star-history.com/svg?repos=Yousif5991-max/tubecam&amp;type=Date" width="680" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Yousif5991-max/TubeCAM&amp;type=Date&amp;theme=dark" />
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Yousif5991-max/TubeCAM&amp;type=Date" />
+      <img alt="TubeCAM Star History Chart" src="https://api.star-history.com/svg?repos=Yousif5991-max/TubeCAM&amp;type=Date" width="680" />
     </picture>
   </a>
 </p>

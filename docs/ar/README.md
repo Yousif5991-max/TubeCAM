@@ -13,18 +13,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Yousif5991-max/tubecam/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Yousif5991-max/tubecam/ci.yml?branch=main&amp;style=flat-square&amp;logo=githubactions&amp;logoColor=white&amp;label=CI%20%26%20APK" alt="CI &amp; APK" /></a>
-  <a href="https://github.com/Yousif5991-max/tubecam/releases/latest"><img src="https://img.shields.io/github/v/release/Yousif5991-max/tubecam?style=flat-square&amp;color=e03110&amp;label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Yousif5991-max/TubeCAM/ci.yml?branch=main&amp;style=flat-square&amp;logo=githubactions&amp;logoColor=white&amp;label=CI%20%26%20APK" alt="CI &amp; APK" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest"><img src="https://img.shields.io/github/v/release/Yousif5991-max/TubeCAM?style=flat-square&amp;color=e03110&amp;label=Release" alt="Latest Release" /></a>
   <a href="../../tests/"><img src="https://img.shields.io/badge/Tests-105%20%2F%20105%20Passing-10b981?style=flat-square" alt="105/105 Tests" /></a>
-  <a href="https://github.com/Yousif5991-max/tubecam/releases/latest"><img src="https://img.shields.io/badge/Android_APK-3.80_MiB-e03110?style=flat-square&amp;logo=android&amp;logoColor=white" alt="Android APK 3.80 MiB" /></a>
-  <a href="https://github.com/Yousif5991-max/tubecam/releases/latest"><img src="https://img.shields.io/badge/Offline_PC-3.40_MiB-2563eb?style=flat-square&amp;logo=windows&amp;logoColor=white" alt="Offline PC 3.40 MiB" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest"><img src="https://img.shields.io/badge/Android_APK-3.80_MiB-e03110?style=flat-square&amp;logo=android&amp;logoColor=white" alt="Android APK 3.80 MiB" /></a>
+  <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest"><img src="https://img.shields.io/badge/Offline_PC-3.40_MiB-2563eb?style=flat-square&amp;logo=windows&amp;logoColor=white" alt="Offline PC 3.40 MiB" /></a>
   <a href="../../LICENSE"><img src="https://img.shields.io/badge/License-MIT-0f172a?style=flat-square" alt="MIT License" /></a>
 </p>
 
 > [!IMPORTANT]
 > **المستودع المستقل الرسمي وتنبيه السلامة الصناعية**
 >
-> - **الموطن الرسمي الجديد:** تم عزل تطبيق **TubeCAM** بالكامل في مستودعه المستقل [`Yousif5991-max/tubecam`](https://github.com/Yousif5991-max/tubecam) مع بناء تلقائي مستقل لملفات `APK` وحزمة الكمبيوتر بدون إنترنت.
+> - **الموطن الرسمي الجديد:** تم عزل تطبيق **TubeCAM** بالكامل في مستودعه المستقل [`Yousif5991-max/TubeCAM`](https://github.com/Yousif5991-max/TubeCAM) مع بناء تلقائي مستقل لملفات `APK` وحزمة الكمبيوتر بدون إنترنت.
 > - **يعمل 100% بدون إنترنت (Offline):** يضم نواة الهندسة الصلبة **OpenCascade (`occt-import-js`)** لقراءة ملفات `STEP` و`IGES` و`BREP` محلياً داخل حزمة أندرويد بحجم **`3.80 MiB`** فقط وحزمة كمبيوتر بحجم **`3.40 MiB`**.
 > - **مجاني بالكامل وبدون اشتراكات:** رخصة `MIT` مفتوحة للورش والمصانع والمهندسين.
 > - **شرط التشغيل الآمن الإلزامي:** يجب دائماً تنفيذ **تشغيل جاف والليزر مطفأ (`Laser-OFF Dry Run`) بسرعة `25%` بنمط `Single-Block`** على الماكينة قبل أي قطع فعلي ([قائمة فحص الورشة](../STARFIRE_SHOP_FLOOR_CHECKLIST.md)).
@@ -32,14 +32,14 @@
 <table align="center">
   <tr>
     <td width="33%" align="center">
-      <a href="https://github.com/Yousif5991-max/tubecam/releases/latest">
+      <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest">
         <img src="../assets/mark-apk.svg" alt="Android APK" width="28" height="28" /><br />
         <strong>تطبيق أندرويد APK (3.80 MiB)</strong><br />
         <sub>استيراد STEP بدون إنترنت + محاكاة 5 محاور</sub>
       </a>
     </td>
     <td width="33%" align="center">
-      <a href="https://github.com/Yousif5991-max/tubecam/releases/latest">
+      <a href="https://github.com/Yousif5991-max/TubeCAM/releases/latest">
         <img src="../assets/mark-pc.svg" alt="Offline PC" width="28" height="28" /><br />
         <strong>حزمة الكمبيوتر Offline (3.40 MiB)</strong><br />
         <sub>تشغيل بضغطة واحدة على Windows وLinux وmacOS</sub>
@@ -86,21 +86,21 @@
 
 ### 1. على هاتف أو تابلت أندرويد (مباشرة داخل الورشة)
 
-- حمّل ملف `tubecam-v0.2.0-*-debug.apk` (`3.80 MiB`) من صفحة [**الإصدارات Releases**](https://github.com/Yousif5991-max/tubecam/releases/latest).
+- حمّل ملف `tubecam-v0.2.0-*-debug.apk` (`3.80 MiB`) من صفحة [**الإصدارات Releases**](https://github.com/Yousif5991-max/TubeCAM/releases/latest).
 - ثبّت التطبيق وافتحه (يعمل بالكامل في وضع الطيران بدون إنترنت).
 - اختر أحد قوالب **ورش مصر `6 متر`** (`2 kW` أو `3 kW` أو `6 kW`) أو استورد ملف `.step`، راجع المحاكاة في تبويب **Simulate**، ثم احفظ ملف `.cnc` أو `.nc` مباشرة في مجلد `Downloads` لنقله بفلاشة USB إلى الماكينة.
 
 ### 2. على كمبيوتر Windows أو Linux أو macOS بدون إنترنت
 
-- حمّل ملف `tubecam-pc-offline.zip` (`3.40 MiB`) من [**Releases**](https://github.com/Yousif5991-max/tubecam/releases/latest) وفك الضغط عنه.
+- حمّل ملف `tubecam-pc-offline.zip` (`3.40 MiB`) من [**Releases**](https://github.com/Yousif5991-max/TubeCAM/releases/latest) وفك الضغط عنه.
 - على **Windows:** اضغط مرتين على `START-WINDOWS.bat`.
 - على **Linux / macOS:** شغّل `./START-LINUX-MAC.sh`.
 
 ### 3. البناء والاختبار من الكود المصدري (للمطورين)
 
 ```bash
-git clone https://github.com/Yousif5991-max/tubecam.git
-cd tubecam
+git clone https://github.com/Yousif5991-max/TubeCAM.git
+cd TubeCAM
 npm ci --include=optional --ignore-scripts
 npm test
 npm run build:occt

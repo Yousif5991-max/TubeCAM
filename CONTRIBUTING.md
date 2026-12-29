@@ -1,12 +1,12 @@
 # Contributing to TubeCAM
 
-Thank you for contributing to **TubeCAM** ([`Yousif5991-max/tubecam`](https://github.com/Yousif5991-max/tubecam)). Because this application emits G-code for real 5-axis fiber-laser machinery, deterministic safety and honest engineering scope matter more than feature volume.
+Thank you for contributing to **TubeCAM** ([`Yousif5991-max/TubeCAM`](https://github.com/Yousif5991-max/TubeCAM)). Because this application emits G-code for real 5-axis fiber-laser machinery, deterministic safety and honest engineering scope matter more than feature volume.
 
 ## Local Development
 
 ```bash
-git clone https://github.com/Yousif5991-max/tubecam.git
-cd tubecam
+git clone https://github.com/Yousif5991-max/TubeCAM.git
+cd TubeCAM
 npm ci --include=optional --ignore-scripts
 npm test
 node build.mjs --with-occt
