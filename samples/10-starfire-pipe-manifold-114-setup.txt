@@ -1,0 +1,31 @@
+============================================================
+TUBECAM SHOP-FLOOR SETUP SHEET  [CRC32-FNV: 904CE930]
+============================================================
+Part:         Pipe Manifold Header 114x4
+Tube:         round 114.3 x 4 mm, length 1400 mm
+Material:     mild  (est. 15.23 kg)
+Controller:   Starfire SF-2300S  (G94, M30)
+Laser:        6 kW Fiber Laser | Power 42%
+Assist gas:   O2 @ 0.5 bar  (est. 10 L)
+Focus/Kerf:   Focus 3 mm | Kerf 0.18 mm
+Feed/Pierce:  3400 mm/min | Pierce delay 0.6 s
+5-Axis mode:  Miter bevel B (+/-45 deg)
+Chuck:        Left side | Keep-out 200 mm
+Work zero:    G54 -> X0 left tip, Y0 center, A0 top, B0 vertical
+Est. run:     0:33 | 4 pierces | 789.6 mm cut
+Est. quote:   1844 EGP (indicative incl. setup/margin/VAT)
+------------------------------------------------------------
+CUT ORDER:
+  #1  right end (miter)
+  #2  branch @ X1010 mm
+  #3  branch @ X730 mm
+  #4  branch @ X450 mm
+------------------------------------------------------------
+PRE-CUT SAFETY CHECKLIST (SIGN OFF BEFORE FIRING LASER):
+  [ ] Verify tube material, wall thickness, and straightness / تأكد من الخامة والسمك واستقامة الماسورة
+  [ ] Verify G54 X0 / Y0 / A0 / B0 and chuck clamp pressure / تأكد من صفر G54 وضغط الظرف
+  [ ] Verify nozzle diameter, centering, ceramic ring & lens / تأكد من الفونية والسيراميك والعدسة
+  [ ] Verify assist gas type, bottle pressure, and flow / تأكد من نوع الغاز والضغط
+  [ ] Run SINGLE-BLOCK DRY RUN with laser OFF first / تشغيل تجريبي بلوك ببلوك بدون ليزر أولا
+  [ ] Confirm program checksum matches .cnc file header / تأكد من تطابق رقم التحقق مع ملف CNC
+============================================================

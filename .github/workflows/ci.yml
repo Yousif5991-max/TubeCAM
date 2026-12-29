@@ -68,12 +68,14 @@ jobs:
           (cd dist && zip -r ../release-bundles/tubecam-pc-offline.zip index.html occt START-WINDOWS.bat START-LINUX-MAC.sh)
           zip -r release-bundles/tubecam-samples.zip samples docs/STARFIRE_SHOP_FLOOR_CHECKLIST.md
 
-      - name: Upload Offline PC & Sample Artifacts
+      - name: Upload Offline PC & Individual Sample Files
         if: matrix.os == 'ubuntu-latest'
         uses: actions/upload-artifact@v4
         with:
           name: tubecam-pc-and-samples
-          path: release-bundles/*.zip
+          path: |
+            release-bundles/*.zip
+            samples/*
           if-no-files-found: error
           retention-days: 30
 

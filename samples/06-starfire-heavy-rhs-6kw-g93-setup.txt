@@ -1,0 +1,32 @@
+============================================================
+TUBECAM SHOP-FLOOR SETUP SHEET  [CRC32-FNV: A542A0F0]
+============================================================
+Part:         Heavy Truss Chord 100x50x6
+Tube:         rectangular 100 x 50 x 6 mm, length 1800 mm
+Material:     mild  (est. 22.67 kg)
+Controller:   Starfire SF-2300S  (G93, M30)
+Laser:        6 kW Fiber Laser | Power 67%
+Assist gas:   O2 @ 0.6 bar  (est. 15.4 L)
+Focus/Kerf:   Focus 3 mm | Kerf 0.22 mm
+Feed/Pierce:  2800 mm/min | Pierce delay 1.2 s
+5-Axis mode:  Miter bevel B (+/-45 deg)
+Chuck:        Left side | Keep-out 200 mm
+Work zero:    G54 -> X0 left tip, Y0 center, A0 top, B0 vertical
+Est. run:     0:47 | 5 pierces | 734.1 mm cut
+Est. quote:   2343 EGP (indicative incl. setup/margin/VAT)
+------------------------------------------------------------
+CUT ORDER:
+  #1  right end (miter)
+  #2  rect @ X1200 mm
+  #3  hole @ X760 mm
+  #4  hole @ X640 mm
+  #5  hole @ X520 mm
+------------------------------------------------------------
+PRE-CUT SAFETY CHECKLIST (SIGN OFF BEFORE FIRING LASER):
+  [ ] Verify tube material, wall thickness, and straightness / تأكد من الخامة والسمك واستقامة الماسورة
+  [ ] Verify G54 X0 / Y0 / A0 / B0 and chuck clamp pressure / تأكد من صفر G54 وضغط الظرف
+  [ ] Verify nozzle diameter, centering, ceramic ring & lens / تأكد من الفونية والسيراميك والعدسة
+  [ ] Verify assist gas type, bottle pressure, and flow / تأكد من نوع الغاز والضغط
+  [ ] Run SINGLE-BLOCK DRY RUN with laser OFF first / تشغيل تجريبي بلوك ببلوك بدون ليزر أولا
+  [ ] Confirm program checksum matches .cnc file header / تأكد من تطابق رقم التحقق مع ملف CNC
+============================================================

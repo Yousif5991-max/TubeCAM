@@ -1,0 +1,34 @@
+============================================================
+TUBECAM SHOP-FLOOR SETUP SHEET  [CRC32-FNV: 779729ED]
+============================================================
+Part:         Egypt Fence Rail 25x25x1.5
+Tube:         square 25 x 1.5 mm, length 1000 mm
+Material:     mild  (est. 1.07 kg)
+Controller:   Starfire SF-2100C  (G94, M30)
+Laser:        2 kW Fiber Laser | Power 60%
+Assist gas:   O2 @ 3 bar  (est. 18.2 L)
+Focus/Kerf:   Focus 3 mm | Kerf 0.13 mm
+Feed/Pierce:  6890 mm/min | Pierce delay 0.15 s
+5-Axis mode:  Vertical B0.000
+Chuck:        Left side | Keep-out 120 mm
+Work zero:    G54 -> X0 left tip, Y0 center, A0 top, B0 vertical
+Est. run:     0:19 | 7 pierces | 306.1 mm cut
+Est. quote:   905 EGP (indicative incl. setup/margin/VAT)
+------------------------------------------------------------
+CUT ORDER:
+  #1  right end (straight)
+  #2  hole @ X790 mm
+  #3  hole @ X680 mm
+  #4  hole @ X570 mm
+  #5  hole @ X460 mm
+  #6  hole @ X350 mm
+  #7  hole @ X240 mm
+------------------------------------------------------------
+PRE-CUT SAFETY CHECKLIST (SIGN OFF BEFORE FIRING LASER):
+  [ ] Verify tube material, wall thickness, and straightness / تأكد من الخامة والسمك واستقامة الماسورة
+  [ ] Verify G54 X0 / Y0 / A0 / B0 and chuck clamp pressure / تأكد من صفر G54 وضغط الظرف
+  [ ] Verify nozzle diameter, centering, ceramic ring & lens / تأكد من الفونية والسيراميك والعدسة
+  [ ] Verify assist gas type, bottle pressure, and flow / تأكد من نوع الغاز والضغط
+  [ ] Run SINGLE-BLOCK DRY RUN with laser OFF first / تشغيل تجريبي بلوك ببلوك بدون ليزر أولا
+  [ ] Confirm program checksum matches .cnc file header / تأكد من تطابق رقم التحقق مع ملف CNC
+============================================================

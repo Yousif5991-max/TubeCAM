@@ -1,0 +1,32 @@
+============================================================
+TUBECAM SHOP-FLOOR SETUP SHEET  [CRC32-FNV: FB2A1E83]
+============================================================
+Part:         Aluminium 6061 Display 40x20
+Tube:         rectangular 40 x 20 x 2 mm, length 900 mm
+Material:     aluminium  (est. 0.53 kg)
+Controller:   Starfire SF-2100C  (G94, M30)
+Laser:        3 kW Fiber Laser | Power 100%
+Assist gas:   N2 @ 12 bar  (est. 49.9 L)
+Focus/Kerf:   Focus -0.5 mm | Kerf 0.17 mm
+Feed/Pierce:  20000 mm/min | Pierce delay 0.2 s
+5-Axis mode:  Vertical B0.000
+Chuck:        Left side | Keep-out 140 mm
+Work zero:    G54 -> X0 left tip, Y0 center, A0 top, B0 vertical
+Est. run:     0:15 | 5 pierces | 362.0 mm cut
+Est. quote:   988 EGP (indicative incl. setup/margin/VAT)
+------------------------------------------------------------
+CUT ORDER:
+  #1  right end (straight)
+  #2  hole @ X760 mm
+  #3  hole @ X700 mm
+  #4  slot @ X540 mm
+  #5  polygon @ X350 mm
+------------------------------------------------------------
+PRE-CUT SAFETY CHECKLIST (SIGN OFF BEFORE FIRING LASER):
+  [ ] Verify tube material, wall thickness, and straightness / تأكد من الخامة والسمك واستقامة الماسورة
+  [ ] Verify G54 X0 / Y0 / A0 / B0 and chuck clamp pressure / تأكد من صفر G54 وضغط الظرف
+  [ ] Verify nozzle diameter, centering, ceramic ring & lens / تأكد من الفونية والسيراميك والعدسة
+  [ ] Verify assist gas type, bottle pressure, and flow / تأكد من نوع الغاز والضغط
+  [ ] Run SINGLE-BLOCK DRY RUN with laser OFF first / تشغيل تجريبي بلوك ببلوك بدون ليزر أولا
+  [ ] Confirm program checksum matches .cnc file header / تأكد من تطابق رقم التحقق مع ملف CNC
+============================================================

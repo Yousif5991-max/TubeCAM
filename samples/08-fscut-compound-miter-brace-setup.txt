@@ -1,0 +1,31 @@
+============================================================
+TUBECAM SHOP-FLOOR SETUP SHEET  [CRC32-FNV: 85290588]
+============================================================
+Part:         Miter Brace 48x2.5 (FSCUT)
+Tube:         round 48.3 x 2.5 mm, length 750 mm
+Material:     mild  (est. 2.12 kg)
+Controller:   Starfire SF-2200S  (G94, M30)
+Laser:        2 kW Fiber Laser | Power 80%
+Assist gas:   O2 @ 1.8 bar  (est. 10.9 L)
+Focus/Kerf:   Focus 3.5 mm | Kerf 0.15 mm
+Feed/Pierce:  4450 mm/min | Pierce delay 0.3 s
+5-Axis mode:  Miter bevel B (+/-45 deg)
+Chuck:        Left side | Keep-out 140 mm
+Work zero:    G54 -> X0 left tip, Y0 center, A0 top, B0 vertical
+Est. run:     0:17 | 4 pierces | 358.5 mm cut
+Est. quote:   972 EGP (indicative incl. setup/margin/VAT)
+------------------------------------------------------------
+CUT ORDER:
+  #1  right end (miter)
+  #2  slot @ X490 mm
+  #3  hole @ X345 mm
+  #4  hole @ X300 mm
+------------------------------------------------------------
+PRE-CUT SAFETY CHECKLIST (SIGN OFF BEFORE FIRING LASER):
+  [ ] Verify tube material, wall thickness, and straightness / تأكد من الخامة والسمك واستقامة الماسورة
+  [ ] Verify G54 X0 / Y0 / A0 / B0 and chuck clamp pressure / تأكد من صفر G54 وضغط الظرف
+  [ ] Verify nozzle diameter, centering, ceramic ring & lens / تأكد من الفونية والسيراميك والعدسة
+  [ ] Verify assist gas type, bottle pressure, and flow / تأكد من نوع الغاز والضغط
+  [ ] Run SINGLE-BLOCK DRY RUN with laser OFF first / تشغيل تجريبي بلوك ببلوك بدون ليزر أولا
+  [ ] Confirm program checksum matches .cnc file header / تأكد من تطابق رقم التحقق مع ملف CNC
+============================================================
