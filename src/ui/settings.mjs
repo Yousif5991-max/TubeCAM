@@ -77,7 +77,7 @@ function Machine() {
     <${Notice} level="info">${is3Axis
       ? html`Configured for a <strong>3-axis tube cutter</strong> (<strong>X/Y nozzle motion</strong> + ${word} rotary chuck only, <strong>no B bevel axis</strong>) with <strong>${machine.controller === 'fscut' ? 'FSCUT / CypCut' : 'Starfire CNC'}</strong>.`
       : html`Configured for a <strong>5-axis fiber-laser tube cutter</strong> (X/Y/Z linear head, B bevel axis, ${word} rotary chuck) with <strong>${machine.controller === 'fscut' ? 'FSCUT / CypCut' : 'Starfire CNC'}</strong>.`}</${Notice}>
-    <h3>Machine Axes &amp; Controller</h3>
+    <h3>Machine Axes & Controller</h3>
     <${Choice} label="Axis mode" value=${is3Axis ? '3-axis' : '5-axis'}
       onChange=${kinematics => set({ kinematics, ...(kinematics === '3-axis' ? { bevelMode: 'vertical' } : {}) })}
       options=${[{ value: '5-axis', label: '5-Axis (X/Y/Z/A/B)' }, { value: '3-axis', label: '3-Axis (X/Y + Chuck)' }]} />
@@ -126,7 +126,7 @@ function Machine() {
       ${field('rapidB', 'B rapid speed', 90, 36000, { kind: 'turnRate' })}
     </div>`}
     ${is3Axis && html`<${Notice} level="warn">3-Axis mode emits <strong>X, Y</strong> nozzle moves and <strong>${word}</strong> chuck rotation only (<strong>no B bevel words</strong>). Miters and saddles cut outer silhouette vertically.</${Notice}>`}
-    <h3>Chuck &amp; Rotary Axis</h3>
+    <h3>Chuck & Rotary Axis</h3>
     <${Choice} label="Chuck is on the" value=${machine.chuck} onChange=${chuck => set({ chuck })} options=${[{ value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }]} />
     <div class="rows">
       ${field('chuckKeepOut', 'Chuck keep-out', 0, 500, { note: 'No cuts or tilted nozzle inside this zone', step: 5 })}
@@ -139,7 +139,7 @@ function Machine() {
       ${field('rotaryLimit', 'Rotary limit', 0, 36000, { kind: 'angle', note: 'Max rotary travel in degrees (0 = unlimited)', step: 90 })}
     </div>
     <${Switch} label="Unwind rotary between cuts" note="Returns rotary near 0° at safe height with laser off & B0" checked=${Boolean(machine.unwindRotary)} onChange=${unwindRotary => set({ unwindRotary })} />
-    <h3>Travel &amp; Speed</h3>
+    <h3>Travel & Speed</h3>
     <div class="rows">
       ${field('travelX', 'X travel', 100, 20000, { step: 50 })}
       ${field('travelY', 'Y travel', 10, 1000, { note: 'Centered around tube axis (±Y/2)', step: 10 })}
@@ -153,7 +153,7 @@ function Machine() {
       ${field('overcut', 'Overcut', 0, 30, { note: 'Runs past start to close the cut', step: 0.25 })}
       ${field('leadOut', 'Lead-out', 0, 30, { note: 'Exits into waste after overcut (0 = off)', step: 0.25 })}
     </div>
-    <h3>Laser, Height &amp; Gas M-Codes (optional)</h3>
+    <h3>Laser, Height & Gas M-Codes (optional)</h3>
     <p class="hint">Leave blank to use Starfire defaults (${post.on} / ${post.off}). Paired ON/OFF codes are strictly verified before export.</p>
     <div class="rows">
       <label class="field"><span>Laser on code</span><input class="text-field mono" type="text" placeholder=${post.on} value=${machine.laserOn ?? ''} onInput=${e => set({ laserOn: e.currentTarget.value })} /></label>

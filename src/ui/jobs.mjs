@@ -67,7 +67,7 @@ export function Jobs() {
         ${j.id !== job.id && html`<${IconButton} icon="trash" label=${`Delete ${j.name}`} onClick=${() => store.removeJob(j.id)} />`}
       </li>`)}
     </ul>
-    <h3>Bar nesting &amp; quote</h3>
+    <h3>Bar nesting & quote</h3>
     <${NumberField} label="Stock bar length" value=${stockLen} min=${500} max=${12000} step=${500} onChange=${setStockLen} />
     ${nests.map(g => html`<div key=${g.key} style="margin:8px 0">
       <p class="hint"><strong>${tubeSummary(g.tube, units)}</strong> (${g.tube.material}) — ${g.barCount} bar${g.barCount === 1 ? '' : 's'}, <strong>${g.utilizationPct}%</strong> used${g.savedGapsMm > 0 ? ` · ${g.savedGapsMm} mm saved (common-line)` : ''}</p>
@@ -85,7 +85,7 @@ export function Jobs() {
       <div><dt>${quote.gas} gas</dt><dd>${quote.gasLiters} L</dd></div>
       <div><dt>Est. quote</dt><dd>${quote.total} ${quote.currency}</dd></div>
     </dl>
-    <p class="hint">Indicative estimate (incl. setup, margin &amp; VAT 14% EGP). Confirm local steel &amp; gas rates before quoting.</p>
+    <p class="hint">Indicative estimate (incl. setup, margin & VAT 14% EGP). Confirm local steel & gas rates before quoting.</p>
     <div class="actions" style="margin-top:8px">
       <button type="button" class="button" onClick=${async () => {
         const name = 'tubecam-cut-list.csv';
