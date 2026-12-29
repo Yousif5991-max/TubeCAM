@@ -72,12 +72,19 @@ function notes(job, machine, process, cuts, sf) {
     ? (machine.head.sensingMode === 'switch' ? 'external switch touch-off (G38.2)' : 'external capacitive seek (G38.2)')
     : 'Starfire internal capacitive seek (no G38.2)';
 
+  const is3Axis = machine.kinematics === '3-axis';
+  const emitZ = is3Axis ? machine.emitZ !== false : true;
+  const modeTitle = is3Axis ? '3-Axis X/Y Nozzle + Rotary Chuck, No B Bevel' : '5-Axis Fiber Laser';
+  const axesLine = is3Axis
+    ? `Axes: X0 left tip, Y lateral nozzle (+/-${(machine.travelY ?? 150) / 2} mm), ${word}0 top rotary chuck (NO B axis). Set G54.`
+    : `Axes: X0 left tip, Y0 center, ${word}0 top, B0 vertical - ${bevelMode}, limit +/-${bevelLimit} deg. Set G54.`;
+
   const out = [
-    `TubeCAM - ${name} (Starfire ${sf.model}, 5-Axis Fiber Laser)`,
+    `TubeCAM - ${name} (Starfire ${sf.model}, ${modeTitle})`,
     `Tube ${sizeText(job.tube)} mm, part length ${job.tube.length} mm, material ${job.tube.material}`,
     `Fiber Laser ${kw} kW: Power ${powerPct}% (S${sWord}), Gas ${gas}${pressure},${focus}, Kerf ${process.kerf} mm, Feed ${process.feed} mm/min`,
-    `Axes: X0 left tip, Y0 center, ${word}0 top, B0 vertical - ${bevelMode}, limit +/-${bevelLimit} deg. Set G54.`,
-    `Height sensing: ${sensing}. Z0 is tube surface.`,
+    axesLine,
+    emitZ ? `Height sensing: ${sensing}. Z0 is tube surface.` : 'Height sensing: internal/independent follower (Z words omitted).',
   ];
 
   if (sf.dwellMode === 'internal' && process.pierceDelay > 0) {
@@ -168,27 +175,35 @@ export function writeGcode(plan, { strict = false } = {}) {
   const axes = pos => emitAxes(pos).move;
 
   const { head } = machine;
+  const is3Axis = machine.kinematics === '3-axis';
+  const emitZ = is3Axis ? machine.emitZ !== false : true;
 
   // Initial safety shutoff in strict reverse order: follower off -> laser off -> gas off.
   if (heightOff) add(heightOff);
   add(laserOff);
   if (gasOff) add(gasOff);
 
-  // Retract Z clear and square/center 5-axis head BEFORE any X/A rapid move.
-  if (Number.isFinite(machine.safeZ)) {
-    add(comment('Safe machine-Z retract before homing Y/B and rapid move'));
-    add(`G53 G0 Z${len(machine.safeZ)}`);
-  } else {
-    const initZ = len(head.clearance);
-    last.Z = initZ;
-    add(comment('Retract Z to safe clearance before homing Y/B and rapid move'));
-    add(`G0 Z${initZ}`);
+  // Retract Z clear (when emitted) and square/center head BEFORE any X/A rapid move.
+  if (emitZ) {
+    if (Number.isFinite(machine.safeZ)) {
+      add(comment(`Safe machine-Z retract before homing ${is3Axis ? 'Y' : 'Y/B'} and rapid move`));
+      add(`G53 G0 Z${len(machine.safeZ)}`);
+    } else {
+      const initZ = len(head.clearance);
+      last.Z = initZ;
+      add(comment(`Retract Z to safe clearance before homing ${is3Axis ? 'Y' : 'Y/B'} and rapid move`));
+      add(`G0 Z${initZ}`);
+    }
   }
   const zeroLen = len(0);
   const zeroAng = angle(0);
   last.Y = zeroLen;
-  last.B = zeroAng;
-  add(`G0 Y${zeroLen} B${zeroAng}`);
+  if (is3Axis) {
+    add(`G0 Y${zeroLen}`);
+  } else {
+    last.B = zeroAng;
+    add(`G0 Y${zeroLen} B${zeroAng}`);
+  }
 
   const top = profile.at(0).z;
   let gasActive = false;
@@ -205,8 +220,8 @@ export function writeGcode(plan, { strict = false } = {}) {
 
     switch (step.type) {
       case 'untilt': {
-        add(comment('Return bevel head to Y0 B0 at safe height'), step);
-        const move = axes([['Y', zeroLen], ['B', zeroAng]]);
+        add(comment(is3Axis ? 'Center nozzle Y0 at safe height' : 'Return bevel head to Y0 B0 at safe height'), step);
+        const move = axes(is3Axis ? [['Y', zeroLen]] : [['Y', zeroLen], ['B', zeroAng]]);
         if (move) add(`G0 ${move}`, step);
         break;
       }
@@ -225,6 +240,7 @@ export function writeGcode(plan, { strict = false } = {}) {
         break;
       }
       case 'probe': {
+        if (!emitZ) break;
         const dist = step.probeDistance ?? head.probeDistance;
         add('G91', step);
         add(`${post.probe} Z${len(-dist)} F${rate(head.probeFeed)}`, step);
@@ -233,13 +249,22 @@ export function writeGcode(plan, { strict = false } = {}) {
         break;
       }
       case 'lift':
+        if (!emitZ) break;
         last.Z = height;
         add(`G0 Z${height}`, step);
         break;
       case 'tilt': {
-        add(comment('Tilt bevel head before pierce (laser off)'), step);
-        const move = axes([['Y', yText], ['B', bText]]);
-        if (move) add(`G0 ${move}`, step);
+        if (is3Axis) {
+          const move = axes([['Y', yText]]);
+          if (move) {
+            add(comment('Move nozzle Y to lateral position before pierce (laser off)'), step);
+            add(`G0 ${move}`, step);
+          }
+        } else {
+          add(comment('Tilt bevel head before pierce (laser off)'), step);
+          const move = axes([['Y', yText], ['B', bText]]);
+          if (move) add(`G0 ${move}`, step);
+        }
         break;
       }
       case 'pierce':
@@ -255,8 +280,10 @@ export function writeGcode(plan, { strict = false } = {}) {
         }
         break;
       case 'lower':
-        last.Z = height;
-        add(`G1 Z${height} F${rate(head.plungeFeed)}`, step);
+        if (emitZ) {
+          last.Z = height;
+          add(`G1 Z${height} F${rate(head.plungeFeed)}`, step);
+        }
         if (heightOn) add(heightOn, step);
         if (sf.feedMode === 'G93') add('G93', step);
         break;
@@ -265,8 +292,8 @@ export function writeGcode(plan, { strict = false } = {}) {
           ['X', len(to.x)],
           ['Y', yText],
           [word, rotary(to.a)],
-          ['B', bText],
-          ...(head.followHeight ? [['Z', height]] : []),
+          ...(!is3Axis ? [['B', bText]] : []),
+          ...(emitZ && head.followHeight ? [['Z', height]] : []),
         ]);
         if (move) {
           if (sf.feedMode === 'G93') {
@@ -291,7 +318,6 @@ export function writeGcode(plan, { strict = false } = {}) {
         break;
       }
       case 'retract':
-        last.Z = height;
         if (heightOff) add(heightOff, step);
         add(laserOff, step);
         if (gasOff && gasActive) {
@@ -299,7 +325,10 @@ export function writeGcode(plan, { strict = false } = {}) {
           gasActive = false;
         }
         if (sf.feedMode === 'G93') add('G94', step);
-        add(`G0 Z${height}`, step);
+        if (emitZ) {
+          last.Z = height;
+          add(`G0 Z${height}`, step);
+        }
         break;
       default:
         throw new Error(`Unknown step: ${step.type}`);
@@ -311,11 +340,13 @@ export function writeGcode(plan, { strict = false } = {}) {
     add(gasOff);
     gasActive = false;
   }
-  if (last.Y !== zeroLen || last.B !== zeroAng) {
+  if (is3Axis) {
+    if (last.Y !== zeroLen) add(`G0 Y${zeroLen}`);
+  } else if (last.Y !== zeroLen || last.B !== zeroAng) {
     const move = axes([['Y', zeroLen], ['B', zeroAng]]);
     if (move) add(`G0 ${move}`);
   }
-  if (Number.isFinite(machine.safeZ)) {
+  if (emitZ && Number.isFinite(machine.safeZ)) {
     add(`G53 G0 Z${len(machine.safeZ)}`);
   }
 

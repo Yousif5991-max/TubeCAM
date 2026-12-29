@@ -4,6 +4,7 @@ import { createPlan } from '../engine/plan.mjs';
 import {
   BEVEL_MODES,
   CONTROLLERS,
+  MACHINE_KINEMATICS,
   STARFIRE_DWELL_MODES,
   STARFIRE_END_CODES,
   STARFIRE_FEED_MODES,
@@ -38,6 +39,7 @@ const STARFIRE_DWELL_SET = new Set(STARFIRE_DWELL_MODES);
 const STARFIRE_END_SET = new Set(STARFIRE_END_CODES);
 const STARFIRE_SENSING_SET = new Set(STARFIRE_SENSING_MODES);
 const BEVEL_MODE_SET = new Set(BEVEL_MODES);
+const KINEMATICS_SET = new Set(MACHINE_KINEMATICS);
 
 function sanitizeMachineWithStatus(raw) {
   const base = defaultMachine();
@@ -107,8 +109,14 @@ function sanitizeMachineWithStatus(raw) {
     return '';
   };
 
+  const kinematics = pick(raw, 'kinematics', base.kinematics, v => KINEMATICS_SET.has(v));
+  const emitZ = pick(raw, 'emitZ', base.emitZ, isBool);
+  const rawBevelMode = pick(raw, 'bevelMode', base.bevelMode, v => BEVEL_MODE_SET.has(v));
+
   const machine = {
     controller,
+    kinematics,
+    emitZ,
     laserPowerKw: pick(raw, 'laserPowerKw', base.laserPowerKw, v => typeof v === 'number' && LASER_POWERS_KW.includes(v)),
     rotaryWord,
     rotaryUnits: pick(raw, 'rotaryUnits', base.rotaryUnits, v => v === 'deg' || v === 'mm'),
@@ -119,7 +127,7 @@ function sanitizeMachineWithStatus(raw) {
     safeZ: pick(raw, 'safeZ', base.safeZ, v => v === null || isFin(v)),
     rotaryLimit: pick(raw, 'rotaryLimit', base.rotaryLimit, isNonNeg),
     unwindRotary: pick(raw, 'unwindRotary', base.unwindRotary, isBool),
-    bevelMode: pick(raw, 'bevelMode', base.bevelMode, v => BEVEL_MODE_SET.has(v)),
+    bevelMode: kinematics === '3-axis' ? 'vertical' : rawBevelMode,
     bevelLimit: pick(raw, 'bevelLimit', base.bevelLimit, v => isNonNeg(v) && v <= 60),
     headRadius: pick(raw, 'headRadius', base.headRadius, isNonNeg),
     emitPowerWord: pick(raw, 'emitPowerWord', base.emitPowerWord, isBool),

@@ -72,9 +72,18 @@ function Machine() {
   const word = machine.rotaryWord;
   const sf = { ...defaultMachine().starfire, ...machine.starfire };
   const setSf = patch => set({ starfire: { ...sf, ...patch } });
+  const is3Axis = machine.kinematics === '3-axis';
   return html`
-    <${Notice} level="info">Configured for a <strong>5-axis fiber-laser tube cutter</strong> (X/Y/Z linear head, B bevel axis, ${word} rotary chuck) with <strong>${machine.controller === 'fscut' ? 'FSCUT / CypCut' : 'Starfire CNC'}</strong>.</${Notice}>
-    <h3>Controller Post</h3>
+    <${Notice} level="info">${is3Axis
+      ? html`Configured for a <strong>3-axis tube cutter</strong> (<strong>X/Y nozzle motion</strong> + ${word} rotary chuck only, <strong>no B bevel axis</strong>) with <strong>${machine.controller === 'fscut' ? 'FSCUT / CypCut' : 'Starfire CNC'}</strong>.`
+      : html`Configured for a <strong>5-axis fiber-laser tube cutter</strong> (X/Y/Z linear head, B bevel axis, ${word} rotary chuck) with <strong>${machine.controller === 'fscut' ? 'FSCUT / CypCut' : 'Starfire CNC'}</strong>.`}</${Notice}>
+    <h3>Machine Axes &amp; Controller</h3>
+    <${Choice} label="Axis mode" value=${is3Axis ? '3-axis' : '5-axis'}
+      onChange=${kinematics => set({ kinematics, ...(kinematics === '3-axis' ? { bevelMode: 'vertical' } : {}) })}
+      options=${[{ value: '5-axis', label: '5-Axis (X/Y/Z/A/B)' }, { value: '3-axis', label: '3-Axis (X/Y + Chuck)' }]} />
+    ${is3Axis && html`<div class="rows">
+      <${Switch} label="Emit Z height words" note="Turn off if capacitive height follower runs independently of G-code" checked=${machine.emitZ !== false} onChange=${emitZ => set({ emitZ })} />
+    </div>`}
     <${Choice} label="Controller family" value=${machine.controller ?? 'starfire'}
       onChange=${controller => set({ controller, laserOn: '', laserOff: '', ...(controller === 'fscut' && sf.dwellMode === 'internal' ? { starfire: { ...sf, dwellMode: 'G04P' } } : {}) })}
       options=${[{ value: 'starfire', label: 'Starfire (.cnc)' }, { value: 'fscut', label: 'FSCUT / CypCut (.nc)' }]} />
@@ -105,7 +114,7 @@ function Machine() {
       <${Switch} label="Cancel kerf compensation (G40)" note="Software kerf is already applied" checked=${sf.kerfCancel !== false} onChange=${kerfCancel => setSf({ kerfCancel })} />
       <${Switch} label="Emit S power word" note="Emits S0–S1000 before M07 (enable only if controller supports S)" checked=${Boolean(machine.emitPowerWord)} onChange=${emitPowerWord => set({ emitPowerWord })} />
     </div>
-    <h3>5-Axis Bevel Head (B axis)</h3>
+    ${!is3Axis && html`<h3>5-Axis Bevel Head (B axis)</h3>
     <${Choice} label="Bevel mode" value=${machine.bevelMode ?? 'vertical'} onChange=${bevelMode => set({ bevelMode })}
       options=${[{ value: 'vertical', label: 'Vertical (B0)' }, { value: 'normal', label: 'Miter bevel (B)' }]} />
     <p class="hint">${machine.bevelMode === 'normal'
@@ -115,7 +124,8 @@ function Machine() {
       ${field('bevelLimit', 'B-axis limit', 0, 60, { kind: 'angle', note: 'Max safe tilt ± degrees', step: 1 })}
       ${field('headRadius', 'Nozzle envelope radius', 0, 80, { note: 'Used for bevel chuck-clearance check', step: 1 })}
       ${field('rapidB', 'B rapid speed', 90, 36000, { kind: 'turnRate' })}
-    </div>
+    </div>`}
+    ${is3Axis && html`<${Notice} level="warn">3-Axis mode emits <strong>X, Y</strong> nozzle moves and <strong>${word}</strong> chuck rotation only (<strong>no B bevel words</strong>). Miters and saddles cut outer silhouette vertically.</${Notice}>`}
     <h3>Chuck &amp; Rotary Axis</h3>
     <${Choice} label="Chuck is on the" value=${machine.chuck} onChange=${chuck => set({ chuck })} options=${[{ value: 'left', label: 'Left' }, { value: 'right', label: 'Right' }]} />
     <div class="rows">

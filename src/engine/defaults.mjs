@@ -6,6 +6,7 @@ export const STARFIRE_DWELL_MODES = ['G04P', 'G04X', 'internal'];
 export const STARFIRE_END_CODES = ['M30', 'M02'];
 export const STARFIRE_SENSING_MODES = ['internal', 'capacitive', 'switch'];
 export const BEVEL_MODES = ['vertical', 'normal'];
+export const MACHINE_KINEMATICS = ['5-axis', '3-axis'];
 
 export const CONTROLLERS = {
   starfire: {
@@ -91,6 +92,7 @@ export const EGYPT_MACHINE_PRESETS = [
     note: 'CypCut / FSCUT .nc + JSON cut-layer manifest (6 m)',
     patch: {
       controller: 'fscut',
+      kinematics: '5-axis',
       laserPowerKw: 3,
       bevelMode: 'normal',
       bevelLimit: 45,
@@ -98,6 +100,21 @@ export const EGYPT_MACHINE_PRESETS = [
       chuckKeepOut: 150,
       laserOn: '',
       laserOff: '',
+    },
+  },
+  {
+    id: 'egypt-3axis-xy-chuck',
+    label: 'EG 3-Axis X/Y + Chuck',
+    note: 'X/Y nozzle motion + rotary chuck A only (no B bevel axis)',
+    patch: {
+      kinematics: '3-axis',
+      emitZ: true,
+      laserPowerKw: 2,
+      bevelMode: 'vertical',
+      travelX: 6000,
+      travelY: 150,
+      chuckKeepOut: 120,
+      starfire: { model: 'SF-2100C', feedMode: 'G94', dwellMode: 'G04P', endCode: 'M30', kerfCancel: true, g17: true },
     },
   },
 ];
@@ -237,6 +254,8 @@ export const SAMPLE_JOBS = [
 export function defaultMachine() {
   return {
     controller: 'starfire',
+    kinematics: '5-axis',
+    emitZ: true,
     laserPowerKw: 2,
     rotaryWord: 'A',
     rotaryUnits: 'deg',

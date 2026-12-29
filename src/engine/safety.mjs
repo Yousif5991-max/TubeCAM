@@ -10,6 +10,7 @@
 import {
   BEVEL_MODES,
   CONTROLLERS,
+  MACHINE_KINEMATICS,
   STARFIRE_DWELL_MODES,
   STARFIRE_END_CODES,
   STARFIRE_FEED_MODES,
@@ -185,9 +186,16 @@ export function validateMachineBounds(plan) {
     }
   }
 
+  const kinematics = machine.kinematics ?? '5-axis';
+  if (!MACHINE_KINEMATICS.includes(kinematics)) {
+    errors.push(err('invalid-kinematics', 'machine', `Invalid machine kinematics "${kinematics}" (expected 5-axis or 3-axis).`));
+  }
   const bevelMode = machine.bevelMode ?? 'vertical';
   if (!BEVEL_MODES.includes(bevelMode)) {
     errors.push(err('invalid-bevel-mode', 'machine', `Invalid bevel mode "${bevelMode}" (expected vertical or normal).`));
+  }
+  if (kinematics === '3-axis' && bevelMode === 'normal') {
+    errors.push(err('bevel-not-supported-3axis', 'machine', 'Normal B-axis bevel is not available in 3-axis (X/Y nozzle + rotary chuck) mode.'));
   }
   const bevelLimit = machine.bevelLimit ?? 45;
   if (!Number.isFinite(bevelLimit) || bevelLimit < 0 || bevelLimit > 60) {
@@ -834,6 +842,9 @@ export function dryRunProgram(plan, program) {
         aMax = Math.max(aMax, deg);
       }
       if (words.B !== undefined) {
+        if (machine.kinematics === '3-axis') {
+          errors.push(err('unexpected-b-axis', 'machine', `Line ${i + 1}: B-axis word emitted in 3-axis (no B axis) mode.`));
+        }
         bMin = Math.min(bMin, nextB);
         bMax = Math.max(bMax, nextB);
         if (Number.isFinite(bevelLimit) && Math.abs(nextB) > bevelLimit + 1e-6) {
@@ -851,8 +862,10 @@ export function dryRunProgram(plan, program) {
           errors.push(err('rapid-while-laser-on', 'machine', `Line ${i + 1}: rapid G0 move emitted while laser is active.`));
         }
         // Critical 5-axis crash guard: never rapid X or rotary A/C while head is tilted (B != 0) or off-center (Y != 0).
+        // In 3-axis (X/Y nozzle + rotary chuck) mode, Y lateral positioning is legal when laser is OFF and within travelY.
         const movesXA = words.X !== undefined || words[rotaryWord] !== undefined;
-        if (movesXA && (Math.abs(posB) > 0.01 || Math.abs(posY * toMm) > 0.01)) {
+        const offCenterBlocked = machine.kinematics !== '3-axis' && Math.abs(posY * toMm) > 0.01;
+        if (movesXA && (Math.abs(posB) > 0.01 || offCenterBlocked)) {
           errors.push(err('rapid-while-tilted', 'machine', `Line ${i + 1}: rapid X/${rotaryWord} move emitted while head is tilted (B${posB.toFixed(2)}) or off-center (Y${(posY * toMm).toFixed(2)}).`));
         }
       } else if (motionCode === 'G1') {

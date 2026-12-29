@@ -175,6 +175,40 @@ export function toMachine(profile, path, bevelSpec = null) {
   return kept.map((pt, i) => ({ x: pt.x, y: 0, a: pt.a, b: pt.b, r: pt.r, d: i ? pt.cum - kept[i - 1].cum : 0 }));
 }
 
+/**
+ * 3-axis (X/Y nozzle motion + indexed rotary chuck A/C, NO B axis):
+ * On square/rectangular tubes, if all contour points lie cleanly on one flat
+ * face (within +/-halfY of Y travel), lock chuck A to 0/90/180/270 deg and
+ * drive the nozzle laterally in Y across the tube width!
+ * Returns null if the contour wraps across corners (caller rotates A smoothly).
+ */
+function toMachine3AxisFlat(profile, path, machine) {
+  if (profile.kind === 'round') return null;
+  const halfY = (Number.isFinite(machine?.travelY) ? machine.travelY : 150) / 2;
+  const dense = densify(profile, path);
+  const firstAt = profile.at(dense[0].s);
+  const faceDeg = Math.round(((firstAt.heading * DEG) % 360 + 360) % 360 / 90) * 90 % 360;
+  const faceRad = faceDeg * RAD;
+  const cosF = Math.cos(faceRad);
+  const sinF = Math.sin(faceRad);
+  const expectedZ = (faceDeg === 0 || faceDeg === 180) ? profile.height / 2 : profile.width / 2;
+
+  let cum = 0;
+  const pts = [];
+  for (let i = 0; i < dense.length; i++) {
+    const pt = dense[i];
+    if (i > 0) cum += Math.hypot(pt.x - dense[i - 1].x, pt.s - dense[i - 1].s);
+    const pAt = profile.at(pt.s);
+    const yNoz = pAt.y * cosF - pAt.z * sinF;
+    const zRot = pAt.y * sinF + pAt.z * cosF;
+    // Must stay flat on this face (not curved onto a corner radius) and within Y travel.
+    if (Math.abs(zRot - expectedZ) > 0.15 || Math.abs(yNoz) > halfY - 0.1) return null;
+    pts.push({ x: pt.x, y: yNoz, a: faceDeg, b: 0, r: zRot, cum, key: [pt.x, yNoz, zRot, 0] });
+  }
+  const kept = simplify(pts);
+  return kept.map((pt, i) => ({ x: pt.x, y: pt.y, a: pt.a, b: 0, r: pt.r, d: i ? pt.cum - kept[i - 1].cum : 0 }));
+}
+
 function endContour(profile, depth, side, length) {
   const steps = Math.max(120, Math.ceil(profile.perimeter / WRAP_STEP));
   const dir = side === 'left' ? 1 : -1;
@@ -189,7 +223,7 @@ function endContour(profile, depth, side, length) {
 export function buildCuts(job, machine, process, profile) {
   const { length } = job.tube;
   const half = process.kerf / 2;
-  const normalBevel = machine.bevelMode === 'normal';
+  const normalBevel = machine.kinematics !== '3-axis' && machine.bevelMode === 'normal';
   const ends = {};
   const cuts = [];
 
@@ -271,7 +305,10 @@ function orderCuts(cuts, machine, profile) {
     if (cut.error) continue;
     const start = { ...cut.path[0] };
     const shift = wrapS(profile, start.s) - start.s;
-    let positions = toMachine(profile, cut.path.map(p => ({ s: p.s + shift, x: p.x })), cut.bevelSpec);
+    const shiftedPath = cut.path.map(p => ({ s: p.s + shift, x: p.x }));
+    const is3Axis = machine.kinematics === '3-axis';
+    const flat3 = (is3Axis && cut.kind === 'opening') ? toMachine3AxisFlat(profile, shiftedPath, machine) : null;
+    let positions = flat3 ?? toMachine(profile, shiftedPath, is3Axis ? null : cut.bevelSpec);
     let turns = Math.round((lastA - positions[0].a) / 360) * 360;
     let shifted = positions.map(p => ({ ...p, a: p.a + turns }));
     const limit = machine.rotaryLimit ?? 0;

@@ -37,7 +37,7 @@ export function buildSetupSheet(plan, gcodeText = '') {
     `Assist gas:   ${process.assistGas ?? 'O2'} @ ${process.gasPressureBar ?? 0.6} bar  (est. ${quote.gasLiters} L)`,
     `Focus/Kerf:   Focus ${process.focusMm ?? 0} mm | Kerf ${process.kerf} mm`,
     `Feed/Pierce:  ${process.feed} mm/min | Pierce delay ${process.pierceDelay} s`,
-    `5-Axis mode:  ${machine.bevelMode === 'normal' ? `Miter bevel B (+/-${machine.bevelLimit ?? 45} deg)` : 'Vertical B0.000'}`,
+    `Mode:         ${machine.kinematics === '3-axis' ? '3-Axis (X/Y nozzle + rotary chuck, no B bevel)' : (machine.bevelMode === 'normal' ? `5-Axis miter bevel B (+/-${machine.bevelLimit ?? 45} deg)` : '5-Axis vertical B0.000')}`,
     `Chuck:        ${machine.chuck === 'right' ? 'Right' : 'Left'} side | Keep-out ${machine.chuckKeepOut ?? 0} mm`,
     `Work zero:    G54 -> X0 left tip, Y0 center, ${machine.rotaryWord || 'A'}0 top, B0 vertical`,
     `Est. run:     ${clock(stats.duration)} | ${stats.pierces} pierces | ${stats.cutLength.toFixed(1)} mm cut`,
