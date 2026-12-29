@@ -3,19 +3,27 @@
  * a finished part, so a suggestion always applies to the part as it is now.
  */
 
-import { readSecret } from '../state/host.mjs';
 import { newId } from '../engine/defaults.mjs';
-import { askClaude, explain, wasStopped } from './claude.mjs';
+import {
+  aiDisplayName,
+  askAssistant,
+  canUseAi,
+  explainAiError,
+  readAiConfig,
+  readAiKey,
+  wasStopped,
+} from './provider.mjs';
 import { applyOps } from './ops.mjs';
 import { readRequest } from './reader.mjs';
 
-export const hasKey = () => Boolean(readSecret('claude'));
+export const hasKey = () => canUseAi(readAiConfig(), readAiKey());
+export const activeAiLabel = () => aiDisplayName(readAiConfig());
 
 /** The last few exchanges, so that "make it bigger" has something to refer to. */
 const before = (talk, id) => talk.slice(0, talk.findIndex(t => t.id === id)).slice(-4)
   .map(({ said, changes, reply, state }) => ({ said, changes, reply, applied: state === 'applied' }));
 
-export function createSession(store, ask = askClaude) {
+export function createSession(store, ask = askAssistant) {
   let running = null;
 
   const update = (id, patch) => store.set({ talk: store.get().talk.map(t => (t.id === id ? { ...t, ...patch } : t)) });
@@ -25,11 +33,6 @@ export function createSession(store, ask = askClaude) {
     if (running && !talk.length) running.abort();
   });
 
-  /**
-   * Works out what a suggestion changes. Returns false when that is nothing.
-   * Only the Ask tab shows it on the tube: anywhere else the part on screen,
-   * and the program written from it, stay the ones being worked on.
-   */
   function show(id) {
     const { talk, job, machine, tab } = store.get();
     const entry = talk.find(t => t.id === id);
@@ -57,31 +60,32 @@ export function createSession(store, ask = askClaude) {
         return;
       }
     } catch (error) {
-      update(id, { state: 'failed', reply: explain(error) });
+      update(id, { state: 'failed', reply: explainAiError(error) });
       return;
     }
 
-    update(id, { by: 'claude', state: 'working', ops: [], missed: [] });
+    const config = readAiConfig();
+    const label = aiDisplayName(config);
+    update(id, { by: 'ai', providerLabel: label, state: 'working', ops: [], missed: [] });
     running?.abort();
     const mine = new AbortController();
     running = mine;
     try {
       const answer = await ask({
-        apiKey: readSecret('claude'), request: said, earlier: before(talk, id),
+        config, apiKey: readAiKey(), request: said, earlier: before(talk, id),
         job, checks: plan.checks, units: machine.units, signal: mine.signal,
       });
       mine.signal.throwIfAborted();
       update(id, { reply: answer.reply, ops: answer.ops });
       if (!show(id)) update(id, { state: 'said' });
-      if (store.get().tab !== 'ask') store.toast('Claude has answered', { label: 'Show', run: () => store.go('ask') });
+      if (store.get().tab !== 'ask') store.toast(`${label} has answered`, { label: 'Show', run: () => store.go('ask') });
     } catch (error) {
-      update(id, wasStopped(error) ? { state: 'stopped' } : { state: 'failed', reply: explain(error) });
+      update(id, wasStopped(error) ? { state: 'stopped' } : { state: 'failed', reply: explainAiError(error) });
     } finally {
       if (running === mine) running = null;
     }
   }
 
-  /** A suggestion left open is dropped when something else is asked. */
   function settle() {
     store.dropPreview();
     store.set({ talk: store.get().talk.map(t => (t.state === 'suggested' ? { ...t, state: 'dropped' } : t)) });
@@ -99,7 +103,6 @@ export function createSession(store, ask = askClaude) {
       think(id);
     },
     stop: () => running?.abort(),
-    /** Puts an open suggestion back on the tube after another tab, an undo or an edit. */
     resume() {
       const open = store.get().talk.find(t => t.state === 'suggested');
       if (open && !show(open.id)) update(open.id, { state: 'dropped' });

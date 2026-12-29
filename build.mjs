@@ -37,7 +37,7 @@ const pageRaw = await readFile(src('index.html'), 'utf8');
 const page = withOcct
   ? pageRaw
     .replace("script-src 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'")
-    .replace('connect-src https://api.anthropic.com', "connect-src 'self' https://api.anthropic.com")
+    .replace('connect-src https:', "connect-src 'self' https:")
   : pageRaw;
 const fill = ({ js, css }, body = '<div id="app"></div>') => page
   .replace('<!-- styles -->', () => `<style>${css}</style>`)

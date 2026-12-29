@@ -5,7 +5,16 @@ import { CONTROLLERS } from '../engine/gcode.mjs';
 import { EGYPT_MACHINE_PRESETS, STARFIRE_MODELS, defaultMachine } from '../engine/defaults.mjs';
 import { LASER_POWERS_KW } from '../engine/materials.mjs';
 import { bare } from '../state/format.mjs';
-import { isInstalled, readSecret, writeSecret } from '../state/host.mjs';
+import { isInstalled } from '../state/host.mjs';
+import {
+  AI_PROVIDERS,
+  getProviderMeta,
+  isLocalEndpoint,
+  readAiConfig,
+  readAiKey,
+  saveAiConfig,
+  writeAiKey,
+} from '../assistant/provider.mjs';
 import { TWIN_SLOTS, parseStlBuffer } from '../view/twin-loader.mjs';
 import { Choice, Notice, NumberField, Segmented, Select, Switch } from './controls.mjs';
 import { html, useStore } from './h.mjs';
@@ -196,28 +205,71 @@ function Head() {
 
 function Assistant() {
   const [, store] = useStore();
-  const id = useId();
-  const [key, setKey] = useState(readSecret('claude'));
+  const keyId = useId();
+  const urlId = useId();
+  const modelId = useId();
+  const initialCfg = readAiConfig();
+  const [provider, setProvider] = useState(initialCfg.provider);
+  const [protocol, setProtocol] = useState(initialCfg.protocol);
+  const [baseUrl, setBaseUrl] = useState(initialCfg.baseUrl);
+  const [model, setModel] = useState(initialCfg.model);
+  const [key, setKey] = useState(readAiKey());
   const [shown, setShown] = useState(false);
-  const saved = readSecret('claude');
-  const save = value => {
-    writeSecret('claude', value.trim());
-    setKey(value.trim());
-    store.toast(value ? 'API key saved' : 'API key removed');
+
+  const meta = getProviderMeta(provider);
+  const savedKey = readAiKey();
+  const savedCfg = readAiConfig();
+  const localHttpOk = isLocalEndpoint(baseUrl);
+  const dirty = provider !== savedCfg.provider
+    || protocol !== savedCfg.protocol
+    || baseUrl.trim() !== savedCfg.baseUrl
+    || model.trim() !== savedCfg.model
+    || key.trim() !== savedKey;
+
+  const pickProvider = nextId => {
+    const nextMeta = getProviderMeta(nextId);
+    setProvider(nextId);
+    setProtocol(nextMeta.protocol);
+    setBaseUrl(nextMeta.baseUrl);
+    setModel(nextMeta.model);
   };
+
+  const save = e => {
+    e?.preventDefault();
+    saveAiConfig({ provider, protocol, baseUrl: baseUrl.trim(), model: model.trim() });
+    writeAiKey(key.trim());
+    store.toast(`Saved ${meta.label} AI endpoint`);
+  };
+
+  const clearKey = () => {
+    writeAiKey('');
+    setKey('');
+    store.toast('API key removed');
+  };
+
   return html`
-    <p class="hint">Common requests are read on this device and need no key. Claude handles everything else. Each request sends the part\u2019s dimensions and what you typed, and is billed to your key.</p>
-    <form class="field" onSubmit=${e => { e.preventDefault(); save(key); }}>
-      <label for=${id}>Claude API key</label>
-      <input id=${id} class="text-field mono" type=${shown ? 'text' : 'password'} autocomplete="off" autocapitalize="off" spellcheck=${false}
-        placeholder="sk-ant-" value=${key} onInput=${e => setKey(e.currentTarget.value)} />
+    <p class="hint">Common requests run offline on this device. For everything else, connect <strong>any</strong> OpenAI-compatible or Anthropic-compatible endpoint (OpenAI, OpenRouter, Gemini, Groq, DeepSeek, Claude, Ollama/LAN, or custom).</p>
+    <form class="field" onSubmit=${save}>
+      <${Choice} label="Provider" value=${provider} onChange=${pickProvider}
+        options=${AI_PROVIDERS.map(p => ({ value: p.id, label: p.label }))} />
+      <label for=${urlId}>Endpoint URL (Base URL)</label>
+      <input id=${urlId} class="text-field mono" type="url" autocomplete="off" autocapitalize="off" spellcheck=${false}
+        placeholder="https://openrouter.ai/api/v1" value=${baseUrl} onInput=${e => setBaseUrl(e.currentTarget.value)} />
+      <label for=${modelId}>Model ID</label>
+      <input id=${modelId} class="text-field mono" type="text" autocomplete="off" autocapitalize="off" spellcheck=${false}
+        placeholder="gpt-4o-mini / gemini-2.5-flash / qwen2.5:7b" value=${model} onInput=${e => setModel(e.currentTarget.value)} />
+      ${provider === 'custom' && html`<${Choice} label="API format" value=${protocol} onChange=${setProtocol}
+        options=${[{ value: 'openai', label: 'OpenAI Chat (/chat/completions)' }, { value: 'anthropic', label: 'Anthropic Messages (/v1/messages)' }]} />`}
+      <label for=${keyId}>API key ${meta.keyOptional || localHttpOk ? '(optional for local LAN)' : ''}</label>
+      <input id=${keyId} class="text-field mono" type=${shown ? 'text' : 'password'} autocomplete="off" autocapitalize="off" spellcheck=${false}
+        placeholder=${meta.placeholder} value=${key} onInput=${e => setKey(e.currentTarget.value)} />
       <${Switch} label="Show the key" checked=${shown} onChange=${setShown} />
       <div class="actions">
-        ${saved && html`<button type="button" class="button danger" onClick=${() => save('')}>Remove</button>`}
-        <button type="submit" class="button primary" disabled=${!key.trim() || key.trim() === saved}>Save key</button>
+        ${savedKey && html`<button type="button" class="button danger" onClick=${clearKey}>Remove key</button>`}
+        <button type="submit" class="button primary" disabled=${!baseUrl.trim() || !model.trim() || !dirty}>Save settings</button>
       </div>
     </form>
-    <${Notice} level="info">${isInstalled ? 'The key is kept in Android\u2019s encrypted storage.' : 'In this preview the key is kept only until you close the page.'}</${Notice}>`;
+    <${Notice} level="info">${isInstalled ? 'Remote endpoints require HTTPS; plain HTTP is allowed only for localhost/LAN (e.g. Ollama). API keys stay in Android Keystore encrypted storage.' : 'In browser preview, API keys stay in memory only until you close the page.'}</${Notice}>`;
 }
 
 function Display() {
