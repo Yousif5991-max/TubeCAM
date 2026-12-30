@@ -103,3 +103,39 @@ export async function copyText(text) {
     return ok;
   }
 }
+
+let pickSeq = 1;
+const pendingPicks = new Map();
+
+function ensurePickCallback() {
+  if (globalThis.__tubecamPickBound) return;
+  globalThis.__tubecamPickBound = true;
+  globalThis.TubeHostFilePicked = (id, token, name, size, error) => {
+    const resolve = pendingPicks.get(id);
+    if (!resolve) return;
+    pendingPicks.delete(id);
+    resolve({ token, name, size, error });
+  };
+}
+
+/**
+ * Picks a local CAD/STL file natively on Android via ContentResolver (works on
+ * Samsung My Files, Google Files, Downloads & USB OTG with setAllowContentAccess=false).
+ * Returns `{ useInput: true }` on web/PC, `null` if cancelled, or `{ name, bytes, size }`.
+ */
+export async function pickLocalFile() {
+  const host = bridge();
+  if (!host || typeof host.pickFile !== 'function') return { useInput: true };
+  ensurePickCallback();
+  const id = pickSeq++;
+  const meta = await new Promise(resolve => {
+    pendingPicks.set(id, resolve);
+    host.pickFile(id);
+  });
+  if (meta.error === 'cancelled') return null;
+  if (meta.error || !meta.token) throw new Error(meta.error || 'Could not read selected file.');
+  const res = await fetch(`https://appassets.androidplatform.net/__picked/${meta.token}`);
+  if (!res.ok) throw new Error(`Could not load picked file bytes (HTTP ${res.status}).`);
+  const buf = await res.arrayBuffer();
+  return { name: meta.name || 'imported.step', bytes: new Uint8Array(buf), size: buf.byteLength };
+}

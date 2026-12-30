@@ -4,7 +4,7 @@ import { useId, useMemo, useRef, useState } from 'preact/hooks';
 import { importCadFileAsync } from '../engine/cad-import.mjs';
 import { buildCutListCsv, estimateQuote, nestJobs } from '../engine/nesting.mjs';
 import { bare, tubeSummary } from '../state/format.mjs';
-import { isInstalled, saveFile } from '../state/host.mjs';
+import { isInstalled, pickLocalFile, saveFile } from '../state/host.mjs';
 import { IconButton, Notice, NumberField } from './controls.mjs';
 import { html, useStore } from './h.mjs';
 import { Icon } from './icons.mjs';
@@ -23,16 +23,12 @@ export function Jobs() {
   );
   const quote = useMemo(() => estimateQuote(plan), [plan]);
 
-  const handleFile = async e => {
-    const file = e.currentTarget.files?.[0];
-    e.currentTarget.value = '';
-    if (!file) return;
-    setImportMsg({ level: 'info', text: `Reading ${file.name}...` });
+  const importBytes = async (fileName, bytes) => {
+    setImportMsg({ level: 'info', text: `Reading ${fileName}...` });
     try {
-      const bytes = new Uint8Array(await file.arrayBuffer());
-      const res = await importCadFileAsync(file.name, bytes);
+      const res = await importCadFileAsync(fileName, bytes);
       if (!res.ok) {
-        setImportMsg({ level: 'error', text: res.error || `Could not import ${file.name}.` });
+        setImportMsg({ level: 'error', text: res.error || `Could not import ${fileName}.` });
         return;
       }
       const existing = store.get().jobs;
@@ -44,7 +40,33 @@ export function Jobs() {
         text: `Imported ${res.format.toUpperCase()} (${res.kernel === 'occt' ? 'OpenCascade B-rep' : 'JS fallback'}): ${importedJobs.length} part(s), ${tubeSummary(importedJobs[0].tube, units)} × ${bare(importedJobs[0].tube.length, units)} ${units}. ${res.warnings[0] ?? ''}`,
       });
     } catch (err) {
+      setImportMsg({ level: 'error', text: `Could not read ${fileName}: ${err?.message || 'file read error'}.` });
+    }
+  };
+
+  const handleFile = async e => {
+    const file = e.currentTarget.files?.[0];
+    e.currentTarget.value = '';
+    if (!file) return;
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      await importBytes(file.name, bytes);
+    } catch (err) {
       setImportMsg({ level: 'error', text: `Could not read ${file.name}: ${err?.message || 'file read error'}.` });
+    }
+  };
+
+  const triggerImport = async () => {
+    try {
+      const picked = await pickLocalFile();
+      if (!picked) return;
+      if (picked.useInput) {
+        fileRef.current?.click();
+        return;
+      }
+      await importBytes(picked.name, picked.bytes);
+    } catch (err) {
+      setImportMsg({ level: 'error', text: err?.message || 'Could not open file picker.' });
     }
   };
 
@@ -60,7 +82,7 @@ export function Jobs() {
     </div>
     <div class="actions" style="margin-top:8px">
       <input type="file" ref=${fileRef} accept=".step,.stp,.iges,.igs,.brep,.sldprt,.sldasm,.solidprt" hidden onChange=${handleFile} />
-      <button type="button" class="button" onClick=${() => fileRef.current?.click()}><${Icon} name="save" />Import STEP / IGES / BREP</button>
+      <button type="button" class="button" onClick=${triggerImport}><${Icon} name="save" />Import STEP / IGES / BREP</button>
     </div>
     ${importMsg && html`<${Notice} level=${importMsg.level}>${importMsg.text}</${Notice}>`}
     <h3>All parts (${jobs.length})</h3>

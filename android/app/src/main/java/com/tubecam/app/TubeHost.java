@@ -40,6 +40,7 @@ public class TubeHost {
     private static final String TAG = "TubeHost";
     private static final int MAX_ANSWER = 4 * 1024 * 1024;
 
+    private final MainActivity activity;
     private final Context context;
     private final WebView web;
     private final SharedPreferences prefs;
@@ -49,11 +50,18 @@ public class TubeHost {
     private final Map<Integer, Future<?>> running = new ConcurrentHashMap<>();
     private final Map<Integer, HttpURLConnection> open = new ConcurrentHashMap<>();
 
-    TubeHost(Context context, WebView web) {
-        this.context = context.getApplicationContext();
+    TubeHost(MainActivity activity, WebView web) {
+        this.activity = activity;
+        this.context = activity.getApplicationContext();
         this.web = web;
         this.prefs = this.context.getSharedPreferences("tubecam", Context.MODE_PRIVATE);
         this.secrets = new SecretBox(this.context);
+    }
+
+    /** Opens the native Android document picker and answers with TubeHostFilePicked(id, token, name, size, error). */
+    @JavascriptInterface
+    public void pickFile(int id) {
+        main.post(() -> activity.openNativeFilePicker(id));
     }
 
     @JavascriptInterface

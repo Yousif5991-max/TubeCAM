@@ -3,11 +3,15 @@ package com.tubecam.app;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.OpenableColumns;
 import android.view.Gravity;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -24,21 +28,38 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import org.json.JSONObject;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Locale;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** One screen: the TubeCAM web app served from local assets, with device access through TubeHost. */
 public class MainActivity extends Activity {
     private static final String ASSET_HOST = "appassets.androidplatform.net";
     private static final String APP_ORIGIN = "https://" + ASSET_HOST + "/";
     private static final String APP = APP_ORIGIN + "index.html";
+    private static final String PICKED_PREFIX = "/__picked/";
     private static final int FILE_PICKER_REQ = 4107;
+    private static final int NATIVE_PICK_REQ = 4108;
+    private static final int MAX_PICK_BYTES = 25 * 1024 * 1024;
+
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final ExecutorService pickPool = Executors.newSingleThreadExecutor();
+    private final Map<String, byte[]> pickedFiles = new ConcurrentHashMap<>();
 
     private FrameLayout root;
     private WebView web;
     private TubeHost host;
     private ValueCallback<Uri[]> pendingFileCallback;
+    private int pendingNativePickId = -1;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -112,6 +133,14 @@ public class MainActivity extends Activity {
                 }
                 String path = url.getPath();
                 if (path == null || path.isEmpty() || "/".equals(path)) path = "/index.html";
+                if (path.startsWith(PICKED_PREFIX)) {
+                    String token = path.substring(PICKED_PREFIX.length());
+                    byte[] data = pickedFiles.remove(token);
+                    if (data == null) {
+                        return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, null);
+                    }
+                    return new WebResourceResponse("application/octet-stream", null, new ByteArrayInputStream(data));
+                }
                 if (path.contains("..") || path.contains("\\")) {
                     return new WebResourceResponse("text/plain", "UTF-8", 403, "Forbidden", null, null);
                 }
@@ -243,8 +272,89 @@ public class MainActivity extends Activity {
         if (web != null) web.saveState(state);
     }
 
+    void openNativeFilePicker(int id) {
+        if (pendingNativePickId >= 0) {
+            replyNativePick(pendingNativePickId, "", "", 0, "cancelled");
+        }
+        pendingNativePickId = id;
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        // Use */* so Android file managers (Samsung My Files, Google Files, USB OTG) never grey out .step/.stp/.igs/.stl/.solidprt.
+        intent.setType("*/*");
+        try {
+            startActivityForResult(Intent.createChooser(intent, "Select CAD or STL file"), NATIVE_PICK_REQ);
+        } catch (Exception e) {
+            pendingNativePickId = -1;
+            replyNativePick(id, "", "", 0, e.getMessage() != null ? e.getMessage() : "Could not open file picker");
+        }
+    }
+
+    private void replyNativePick(int id, String token, String name, int size, String error) {
+        final WebView target = web;
+        if (target == null) return;
+        final String js = "globalThis.TubeHostFilePicked && globalThis.TubeHostFilePicked("
+            + id + "," + JSONObject.quote(token) + "," + JSONObject.quote(name) + "," + size + "," + JSONObject.quote(error) + ")";
+        main.post(() -> target.evaluateJavascript(js, null));
+    }
+
+    private String queryDisplayName(Uri uri) {
+        try (Cursor cursor = getContentResolver().query(uri, new String[] { OpenableColumns.DISPLAY_NAME }, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) {
+                int idx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME);
+                if (idx >= 0) {
+                    String name = cursor.getString(idx);
+                    if (name != null && !name.trim().isEmpty()) return name.trim();
+                }
+            }
+        } catch (Exception ignored) {
+            // Fall back to URI last segment below.
+        }
+        String seg = uri.getLastPathSegment();
+        if (seg != null && !seg.trim().isEmpty()) {
+            int slash = Math.max(seg.lastIndexOf('/'), seg.lastIndexOf(':'));
+            return slash >= 0 ? seg.substring(slash + 1) : seg;
+        }
+        return "imported.step";
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == NATIVE_PICK_REQ) {
+            final int id = pendingNativePickId;
+            pendingNativePickId = -1;
+            if (id < 0) return;
+            if (resultCode != RESULT_OK || data == null || data.getData() == null) {
+                replyNativePick(id, "", "", 0, "cancelled");
+                return;
+            }
+            final Uri uri = data.getData();
+            pickPool.submit(() -> {
+                try {
+                    String displayName = queryDisplayName(uri);
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    try (InputStream in = getContentResolver().openInputStream(uri)) {
+                        if (in == null) throw new IOException("Cannot open selected file stream.");
+                        byte[] buf = new byte[32 * 1024];
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            if (out.size() + n > MAX_PICK_BYTES) {
+                                throw new IOException("File exceeds 25 MB limit.");
+                            }
+                            out.write(buf, 0, n);
+                        }
+                    }
+                    byte[] bytes = out.toByteArray();
+                    if (bytes.length == 0) throw new IOException("Selected file is empty.");
+                    String token = UUID.randomUUID().toString();
+                    pickedFiles.put(token, bytes);
+                    replyNativePick(id, token, displayName, bytes.length, "");
+                } catch (Exception e) {
+                    replyNativePick(id, "", "", 0, e.getMessage() != null ? e.getMessage() : "Could not read selected file.");
+                }
+            });
+            return;
+        }
         if (requestCode == FILE_PICKER_REQ) {
             ValueCallback<Uri[]> cb = pendingFileCallback;
             pendingFileCallback = null;
@@ -270,6 +380,11 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        pickedFiles.clear();
+        pickPool.shutdownNow();
+        if (pendingNativePickId >= 0) {
+            pendingNativePickId = -1;
+        }
         if (pendingFileCallback != null) {
             pendingFileCallback.onReceiveValue(null);
             pendingFileCallback = null;

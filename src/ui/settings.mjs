@@ -5,7 +5,7 @@ import { CONTROLLERS } from '../engine/gcode.mjs';
 import { EGYPT_MACHINE_PRESETS, STARFIRE_MODELS, defaultMachine } from '../engine/defaults.mjs';
 import { LASER_POWERS_KW } from '../engine/materials.mjs';
 import { bare } from '../state/format.mjs';
-import { isInstalled } from '../state/host.mjs';
+import { isInstalled, pickLocalFile } from '../state/host.mjs';
 import {
   AI_PROVIDERS,
   getProviderMeta,
@@ -25,18 +25,33 @@ export const isSettings = dialog => SECTIONS.some(([key]) => key === dialog);
 function DigitalTwinMeshes() {
   const [{ twinMeshes = {} }, store] = useStore();
   const refs = useRef({});
+  const loadStlBuffer = (slot, fileName, buffer) => {
+    const parsed = parseStlBuffer(buffer);
+    // Drop raw file bytes immediately after single parse so up to 25 MB is freed right away.
+    const sizeStr = parsed.size.join(' \u00d7 ');
+    const meta = { id: `${Date.now()}-${fileName}`, name: fileName, parsed, triangles: parsed.triangles, size: parsed.size };
+    store.set({ twinMeshes: { ...store.get().twinMeshes, [slot]: meta } });
+    store.toast(`Loaded ${fileName} (${parsed.triangles.toLocaleString()} tris, ${sizeStr} mm).`);
+  };
   const onPick = async (slot, e) => {
     const file = e.currentTarget.files?.[0];
     e.currentTarget.value = '';
     if (!file) return;
     try {
-      const buffer = await file.arrayBuffer();
-      const parsed = parseStlBuffer(buffer);
-      // Drop raw file bytes immediately after single parse so up to 25 MB is freed right away.
-      const sizeStr = parsed.size.join(' \u00d7 ');
-      const meta = { id: `${Date.now()}-${file.name}`, name: file.name, parsed, triangles: parsed.triangles, size: parsed.size };
-      store.set({ twinMeshes: { ...store.get().twinMeshes, [slot]: meta } });
-      store.toast(`Loaded ${file.name} (${parsed.triangles.toLocaleString()} tris, ${sizeStr} mm).`);
+      loadStlBuffer(slot, file.name, await file.arrayBuffer());
+    } catch (err) {
+      store.toast(err?.message || 'Could not parse STL mesh.');
+    }
+  };
+  const triggerStl = async slot => {
+    try {
+      const picked = await pickLocalFile();
+      if (!picked) return;
+      if (picked.useInput) {
+        refs.current[slot]?.click();
+        return;
+      }
+      loadStlBuffer(slot, picked.name, picked.bytes);
     } catch (err) {
       store.toast(err?.message || 'Could not parse STL mesh.');
     }
@@ -56,7 +71,7 @@ function DigitalTwinMeshes() {
           <span>${slot.label}${entry ? ` — ${entry.name} (${entry.triangles.toLocaleString()} tris, ${entry.size.join('\u00d7')} mm)` : ''}</span>
           <div class="actions" style="gap:6px">
             <input type="file" accept=".stl" hidden ref=${el => { refs.current[slot.id] = el; }} onChange=${e => onPick(slot.id, e)} />
-            <button type="button" class="button" onClick=${() => refs.current[slot.id]?.click()}>${entry ? 'Replace .stl' : 'Load .stl'}</button>
+            <button type="button" class="button" onClick=${() => triggerStl(slot.id)}>${entry ? 'Replace .stl' : 'Load .stl'}</button>
             ${entry && html`<button type="button" class="button" onClick=${() => onClear(slot.id)}>Remove</button>`}
           </div>
         </div>`;
