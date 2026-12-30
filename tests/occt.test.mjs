@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { importCadFileAsync } from '../src/engine/cad-import.mjs';
+import { detectCadFormat, importCadFileAsync } from '../src/engine/cad-import.mjs';
 import { defaultMachine } from '../src/engine/defaults.mjs';
 import { createPlan, emitSafeGcode } from '../src/engine/plan.mjs';
 import { buildPlayback } from '../src/engine/playback.mjs';
@@ -105,4 +105,15 @@ test('Real OpenCascade WASM (occt-import-js) parses STEP B-rep solid -> TubeCAM 
   const pb = buildPlayback(plan, out);
   assert.equal(pb.collisions.length, 0);
   assert.ok(pb.frames.length > 10);
+});
+
+test('detectCadFormat recognizes .solidprt, .sldprt, .sldasm, and .brep extensions honestly', async () => {
+  assert.equal(detectCadFormat('bracket.solidprt'), 'solidworks');
+  assert.equal(detectCadFormat('frame.SLDPRT'), 'solidworks');
+  assert.equal(detectCadFormat('assy.sldasm'), 'solidworks');
+  assert.equal(detectCadFormat('pipe.brep'), 'brep');
+  const res = await importCadFileAsync('bracket.solidprt', new Uint8Array([0xd0, 0xcf, 0x11, 0xe0]));
+  assert.equal(res.ok, false);
+  assert.equal(res.format, 'solidworks');
+  assert.match(res.error, /STEP AP214\/AP242/);
 });

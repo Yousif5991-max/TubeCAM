@@ -27,20 +27,25 @@ export function Jobs() {
     const file = e.currentTarget.files?.[0];
     e.currentTarget.value = '';
     if (!file) return;
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    const res = await importCadFileAsync(file.name, bytes);
-    if (!res.ok) {
-      setImportMsg({ level: 'error', text: res.error });
-      return;
+    setImportMsg({ level: 'info', text: `Reading ${file.name}...` });
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const res = await importCadFileAsync(file.name, bytes);
+      if (!res.ok) {
+        setImportMsg({ level: 'error', text: res.error || `Could not import ${file.name}.` });
+        return;
+      }
+      const existing = store.get().jobs;
+      const importedJobs = Array.isArray(res.parts) && res.parts.length ? res.parts.map(p => p.job) : [res.job];
+      store.set({ jobs: [...importedJobs, ...existing] });
+      store.openJob(importedJobs[0].id);
+      setImportMsg({
+        level: res.kernel === 'occt' ? 'info' : 'warn',
+        text: `Imported ${res.format.toUpperCase()} (${res.kernel === 'occt' ? 'OpenCascade B-rep' : 'JS fallback'}): ${importedJobs.length} part(s), ${tubeSummary(importedJobs[0].tube, units)} × ${bare(importedJobs[0].tube.length, units)} ${units}. ${res.warnings[0] ?? ''}`,
+      });
+    } catch (err) {
+      setImportMsg({ level: 'error', text: `Could not read ${file.name}: ${err?.message || 'file read error'}.` });
     }
-    const existing = store.get().jobs;
-    const importedJobs = Array.isArray(res.parts) && res.parts.length ? res.parts.map(p => p.job) : [res.job];
-    store.set({ jobs: [...importedJobs, ...existing] });
-    store.openJob(importedJobs[0].id);
-    setImportMsg({
-      level: res.kernel === 'occt' ? 'info' : 'warn',
-      text: `Imported ${res.format.toUpperCase()} (${res.kernel === 'occt' ? 'OpenCascade B-rep' : 'JS fallback'}): ${importedJobs.length} part(s), ${tubeSummary(importedJobs[0].tube, units)} × ${bare(importedJobs[0].tube.length, units)} ${units}. ${res.warnings[0] ?? ''}`,
-    });
   };
 
   return html`
@@ -54,8 +59,8 @@ export function Jobs() {
       <button type="button" class="button primary" onClick=${() => store.newJob()}><${Icon} name="plus" />New part</button>
     </div>
     <div class="actions" style="margin-top:8px">
-      <input type="file" ref=${fileRef} accept=".step,.stp,.iges,.igs,.sldprt,.sldasm" hidden onChange=${handleFile} />
-      <button type="button" class="button" onClick=${() => fileRef.current?.click()}><${Icon} name="save" />Import STEP / IGES</button>
+      <input type="file" ref=${fileRef} accept=".step,.stp,.iges,.igs,.brep,.sldprt,.sldasm,.solidprt" hidden onChange=${handleFile} />
+      <button type="button" class="button" onClick=${() => fileRef.current?.click()}><${Icon} name="save" />Import STEP / IGES / BREP</button>
     </div>
     ${importMsg && html`<${Notice} level=${importMsg.level}>${importMsg.text}</${Notice}>`}
     <h3>All parts (${jobs.length})</h3>

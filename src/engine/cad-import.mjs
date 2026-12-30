@@ -28,9 +28,10 @@ function num(raw) {
 /** Classifies uploaded CAD file format. */
 export function detectCadFormat(filename = '', content = '') {
   const lower = String(filename).toLowerCase();
-  if (lower.endsWith('.sldprt') || lower.endsWith('.sldasm')) return 'solidworks';
+  if (lower.endsWith('.sldprt') || lower.endsWith('.sldasm') || lower.endsWith('.solidprt')) return 'solidworks';
   if (lower.endsWith('.step') || lower.endsWith('.stp')) return 'step';
   if (lower.endsWith('.iges') || lower.endsWith('.igs')) return 'iges';
+  if (lower.endsWith('.brep')) return 'brep';
   const head = String(content).slice(0, 512);
   if (head.includes('ISO-10303-21')) return 'step';
   if (/^\s*.{72}S\s*1/m.test(head)) return 'iges';
@@ -239,7 +240,7 @@ export function importCadFile(filename, text) {
     return {
       ok: false,
       format: 'solidworks',
-      error: 'SolidWorks native files (.sldprt/.sldasm) are proprietary binary formats and cannot be parsed offline on Android. In SolidWorks, click File -> Save As -> STEP AP214/AP242 (.step), then import it here.',
+      error: 'SolidWorks native files (.sldprt/.solidprt/.sldasm) are proprietary binary formats and cannot be parsed offline on Android. In SolidWorks, click File -> Save As -> STEP AP214/AP242 (.step), then import it here.',
     };
   }
   if (fmt === 'step') {
@@ -278,11 +279,10 @@ export async function importCadFileAsync(filename, textOrBytes, options = {}) {
       ok: false,
       format: 'solidworks',
       kernel: 'none',
-      error: 'SolidWorks native files (.sldprt/.sldasm) are proprietary binary formats and cannot be parsed offline. In SolidWorks, export File -> Save As -> STEP AP214/AP242 (.step), then import it here.',
+      error: 'SolidWorks native files (.sldprt/.solidprt/.sldasm) are proprietary binary formats and cannot be parsed offline. In SolidWorks, export File -> Save As -> STEP AP214/AP242 (.step), then import it here.',
     };
   }
-  const lower = String(filename).toLowerCase();
-  const effectiveFmt = fmt !== 'unknown' ? fmt : (lower.endsWith('.brep') ? 'brep' : 'unknown');
+  const effectiveFmt = fmt;
   if (effectiveFmt === 'step' || effectiveFmt === 'iges' || effectiveFmt === 'brep') {
     if (options.useOcct !== false) {
       try {
